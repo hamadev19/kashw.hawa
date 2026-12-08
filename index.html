@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>کەش و هەوای کوردستان | پێشبینی زیندوو و ڕادار</title>
+    <meta name="theme-color" content="#0284c7">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title id="page-title">کەش و هەوای کوردستان | پێشبینی زیندوو و ڕادار</title>
+    <link id="dynamic-manifest-link" rel="manifest" href="">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Vazirmatn & Noto Sans Arabic for clean Kurdish Sorani rendering -->
+    <!-- Google Fonts: Vazirmatn for crisp Kurdish Sorani typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -20,7 +24,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Vazirmatn', 'Noto Sans Arabic', 'sans-serif'],
+                        sans: ['Vazirmatn', 'sans-serif'],
                     },
                     colors: {
                         kurdRed: '#ED2939',
@@ -32,10 +36,9 @@
         }
     </script>
     <style>
-        /* Custom animations for weather effects */
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-7px); }
         }
         @keyframes pulse-glow {
             0%, 100% { opacity: 0.85; transform: scale(1); }
@@ -43,8 +46,8 @@
         }
         @keyframes ping-slow {
             0% { transform: scale(0.95); opacity: 0.8; }
-            70% { transform: scale(1.6); opacity: 0; }
-            100% { transform: scale(1.6); opacity: 0; }
+            70% { transform: scale(1.7); opacity: 0; }
+            100% { transform: scale(1.7); opacity: 0; }
         }
         .animate-float {
             animation: float 4s ease-in-out infinite;
@@ -55,8 +58,6 @@
         .animate-ping-slow {
             animation: ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
-        
-        /* Custom Scrollbar for horizontal containers */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -64,10 +65,8 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        /* Smooth background transitions */
         body {
-            transition: background-color 0.5s ease, color 0.3s ease;
+            transition: background-color 0.4s ease, color 0.3s ease;
         }
         .glass-card {
             backdrop-filter: blur(18px);
@@ -77,41 +76,47 @@
 </head>
 <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans selection:bg-sky-500 selection:text-white">
 
-    <!-- Dynamic Weather Background Overlay -->
-    <div id="weather-bg" class="fixed inset-0 -z-10 transition-all duration-1000 bg-gradient-to-br from-sky-400/20 via-blue-500/10 to-indigo-500/20 dark:from-sky-900/40 dark:via-slate-900 dark:to-indigo-950/60"></div>
+    <!-- Dynamic Atmospheric Background -->
+    <div id="weather-bg" class="fixed inset-0 -z-10 transition-all duration-1000 bg-gradient-to-br from-sky-400/20 via-blue-500/10 to-indigo-500/20 dark:from-sky-950/60 dark:via-slate-950 dark:to-indigo-950/70"></div>
 
-    <!-- Notification Toast (Replaces alert) -->
+    <!-- Custom Notification Toast -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-medium transition-all duration-300 border border-white/10">
         <i data-lucide="sparkles" class="w-5 h-5 text-sky-400"></i>
         <span id="toast-msg">پەیام</span>
     </div>
 
-    <!-- Main Container -->
+    <!-- Main Wrapper -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         
         <!-- Header / Navbar -->
-        <header class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-5 bg-white/75 dark:bg-slate-900/75 glass-card p-4 rounded-3xl border border-white/50 dark:border-slate-800 shadow-sm">
-            <!-- Brand / Logo -->
-            <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+        <header class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-5 bg-white/80 dark:bg-slate-900/80 glass-card p-4 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm">
+            <!-- Brand & Mobile Actions -->
+            <div class="flex items-center justify-between w-full lg:w-auto gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-sky-500/25">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-amber-400 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 shrink-0">
                         <i data-lucide="sun" class="w-6 h-6 animate-spin" style="animation-duration: 24s;"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-l from-sky-600 to-indigo-600 dark:from-sky-400 dark:to-indigo-300 bg-clip-text text-transparent">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-sky-600 to-indigo-600 dark:from-sky-400 dark:to-indigo-300 bg-clip-text text-transparent">
                                 کەش و هەوای کوردستان
                             </h1>
-                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">PRO</span>
+                            <span id="live-api-badge" class="flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                داتای زیندوو • Open-Meteo
+                            </span>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">پێشبینی زیندوو، ڕادار و شیکاری کەش بۆ هەر چوار پارچە</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">پێشبینی کاتژمێری، ٧ ڕۆژە و ڕاداری زیندوو بۆ ٢٤ شاری کوردستان</p>
                     </div>
                 </div>
 
-                <!-- Mobile Controls -->
+                <!-- Mobile Quick Buttons -->
                 <div class="flex lg:hidden items-center gap-1.5">
                     <button onclick="openCompareModal()" title="بەراوردکردنی شارەکان" class="p-2.5 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white transition">
                         <i data-lucide="scale" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="refreshWeather()" title="نوێکردنەوە" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-sky-500 hover:text-white transition">
+                        <i data-lucide="refresh-cw" class="w-5 h-5 refresh-spin-target"></i>
                     </button>
                     <button onclick="toggleUnit()" id="unit-btn-mobile" class="px-3 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-sm font-bold hover:bg-sky-500 hover:text-white transition">
                         °C
@@ -123,44 +128,40 @@
                 </div>
             </div>
 
-            <!-- Search & Region Filter -->
-            <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto flex-1 max-w-2xl">
-                <!-- Search Input -->
-                <div class="relative w-full">
-                    <i data-lucide="search" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input 
-                        type="text" 
-                        id="city-search" 
-                        placeholder="گەڕان بەدوای شاردا (قەڵادزێ، هەولێر، ئامەد، مەهاباد، قامیشلۆ)..." 
-                        class="w-full pr-10 pl-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm transition"
-                        oninput="filterCities()"
-                    >
-                    <!-- Search Dropdown Results -->
-                    <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-64 overflow-y-auto z-40 p-2">
-                        <!-- Populated via JS -->
-                    </div>
+            <!-- Search Bar -->
+            <div class="relative w-full lg:max-w-md">
+                <i data-lucide="search" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                    type="text" 
+                    id="city-search" 
+                    placeholder="گەڕان بەدوای شاردا (قەڵادزێ، هەولێر، ئامەد، مهاباد، قامیشلۆ)..." 
+                    class="w-full pr-10 pl-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm transition"
+                    oninput="filterCities()"
+                >
+                <!-- Search Dropdown -->
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-72 overflow-y-auto z-40 p-2">
                 </div>
-
-                <!-- Region Dropdown -->
-                <select id="region-filter" onchange="renderCityPills()" class="w-full sm:w-44 px-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-                    <option value="all">هەموو پارچەکان (٢٤)</option>
-                    <option value="bashur">باشووری کوردستان</option>
-                    <option value="bakur">باکووری کوردستان</option>
-                    <option value="rojhelat">ڕۆژهەڵاتی کوردستان</option>
-                    <option value="rojava">ڕۆژئاوای کوردستان</option>
-                </select>
             </div>
 
-            <!-- Desktop Controls -->
+            <!-- Desktop Action Buttons -->
             <div class="hidden lg:flex items-center gap-2">
-                <button onclick="openCompareModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white text-sm font-bold transition cursor-pointer">
+                <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
+                    <button onclick="setLanguage('ckb')" id="lang-ckb" class="lang-btn px-2.5 py-1 rounded-lg bg-sky-500 text-white transition cursor-pointer">سۆرانی</button>
+                    <button onclick="setLanguage('kmr')" id="lang-kmr" class="lang-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-300/60 dark:hover:bg-slate-700 transition cursor-pointer">Kurmancî</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-300/60 dark:hover:bg-slate-700 transition cursor-pointer">EN</button>
+                </div>
+                <button onclick="openPwaModal()" id="pwa-btn-desktop" title="دابەزاندنی وەک ئەپ (PWA)" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white text-xs font-bold transition cursor-pointer">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span id="pwa-label-desktop">ئەپ / PWA</span>
+                </button>
+                <button onclick="openCompareModal()" id="compare-btn-desktop" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white text-sm font-bold transition cursor-pointer">
                     <i data-lucide="scale" class="w-4 h-4"></i>
-                    <span>بەراوردکردنی شارەکان</span>
+                    <span id="compare-label-desktop">بەراوردکردنی شارەکان</span>
                 </button>
-                <button onclick="refreshWeather()" title="نوێکردنەوە" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-sky-500 hover:text-white transition cursor-pointer">
-                    <i data-lucide="refresh-cw" id="refresh-icon" class="w-5 h-5"></i>
+                <button onclick="refreshWeather()" title="نوێکردنەوەی زانیارییەکان" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-sky-500 hover:text-white transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-5 h-5 refresh-spin-target"></i>
                 </button>
-                <button onclick="toggleUnit()" id="unit-btn" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-sm font-bold hover:bg-sky-500 hover:text-white transition cursor-pointer">
+                <button onclick="toggleUnit()" id="unit-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-sm font-bold hover:bg-sky-500 hover:text-white transition cursor-pointer">
                     °C
                 </button>
                 <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-sky-500 hover:text-white transition cursor-pointer" aria-label="گۆڕینی دۆخ">
@@ -170,85 +171,105 @@
             </div>
         </header>
 
-        <!-- Feature 5: Favorite Cities Quick Pin Bar -->
+        <!-- Mobile Language & PWA Strip -->
+        <div class="flex lg:hidden items-center justify-between gap-2 mb-3 bg-white/80 dark:bg-slate-900/80 glass-card p-2.5 rounded-2xl border border-white/60 dark:border-slate-800">
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
+                <button onclick="setLanguage('ckb')" id="lang-mobile-ckb" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white transition">سۆرانی</button>
+                <button onclick="setLanguage('kmr')" id="lang-mobile-kmr" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">Kurmancî</button>
+                <button onclick="setLanguage('en')" id="lang-mobile-en" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">EN</button>
+            </div>
+            <button onclick="openPwaModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span id="pwa-label-mobile">دابەزاندن (PWA)</span>
+            </button>
+        </div>
+
+        <!-- Favorite Cities Bar -->
         <section class="mb-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             <div class="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 shrink-0 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/20">
                 <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
                 <span>شارە دڵخوازەکان:</span>
             </div>
-            <div id="favorites-bar" class="flex items-center gap-2">
-                <!-- Populated dynamically from localStorage -->
-            </div>
+            <div id="favorites-bar" class="flex items-center gap-2"></div>
         </section>
 
-        <!-- Quick City Selector Pills -->
-        <section class="mb-5">
-            <div id="city-pills" class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-                <!-- Populated dynamically with Kurdish cities -->
+        <!-- Region Filter Tabs + City Pills -->
+        <section class="mb-5 space-y-2.5">
+            <div id="region-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                <button onclick="setRegionFilter('all')" data-region="all" class="region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition cursor-pointer">هەموو (٢٤)</button>
+                <button onclick="setRegionFilter('bashur')" data-region="bashur" class="region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 transition cursor-pointer">باشوور (١٢)</button>
+                <button onclick="setRegionFilter('bakur')" data-region="bakur" class="region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 transition cursor-pointer">باکوور (٤)</button>
+                <button onclick="setRegionFilter('rojhelat')" data-region="rojhelat" class="region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 transition cursor-pointer">ڕۆژهەڵات (٥)</button>
+                <button onclick="setRegionFilter('rojava')" data-region="rojava" class="region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 transition cursor-pointer">ڕۆژئاوا (٣)</button>
             </div>
+            <div id="city-pills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
         </section>
 
-        <!-- Offline / Fallback Banner (Hidden by default) -->
-        <div id="offline-banner" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm flex items-center justify-between">
+        <!-- Offline Fallback Notice -->
+        <div id="offline-banner" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-sm flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="wifi-off" class="w-5 h-5 shrink-0"></i>
-                <span>هێڵی ئینتەرنێت لاوازە یان پچڕاوە؛ داتای پێشبینیکراوی یەدەگ پیشان دەدرێت.</span>
+                <span>هێڵی ئینتەرنێت لاوازە یان پچڕاوە؛ داتای پێشبینیکراوی وەرزی یەدەگ پیشان دەدرێت.</span>
             </div>
-            <button onclick="refreshWeather()" class="px-3 py-1 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition">هەوڵدانەوە</button>
+            <button onclick="refreshWeather()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition shrink-0 cursor-pointer">هەوڵدانەوە</button>
         </div>
 
-        <!-- Feature 2: Smart Weather Alert Banner (Dynamic) -->
+        <!-- Smart Weather Alert Banner -->
         <div id="smart-alert-banner" class="mb-6 rounded-2xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all duration-500 bg-sky-500/10 border-sky-500/30 text-sky-900 dark:text-sky-100">
             <div class="flex items-center gap-3">
                 <div id="alert-icon-box" class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-md">
                     <i data-lucide="shield-alert" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span id="alert-badge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-700 dark:text-sky-300">ئاگادارکەرەوەی کەش</span>
                         <h3 id="alert-title" class="font-bold text-sm sm:text-base">کەشوهەوا ئاسایی و لەبارە</h3>
                     </div>
                     <p id="alert-desc" class="text-xs sm:text-sm opacity-85 mt-0.5">بارودۆخی کەشوهەوا جێگیرە و گونجاوە بۆ هاتوچۆ و کاروباری ڕۆژانە.</p>
                 </div>
             </div>
-            <span id="alert-city-tag" class="text-xs font-bold px-3 py-1 rounded-xl bg-white/60 dark:bg-slate-800/80 shrink-0">هەولێر</span>
+            <span id="alert-city-tag" class="text-xs font-bold px-3 py-1 rounded-xl bg-white/70 dark:bg-slate-800/80 shrink-0">قەڵادزێ</span>
         </div>
 
-        <!-- Main Weather Dashboard Grid -->
+        <!-- Main Dashboard Grid -->
         <main id="weather-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 transition-opacity duration-300">
             
-            <!-- Left/Top Column: Current Weather Hero, Chart & Hourly Forecast (7 cols) -->
+            <!-- Left/Main Column (7 Cols) -->
             <div class="lg:col-span-7 flex flex-col gap-6">
                 
-                <!-- Current Weather Hero Card -->
+                <!-- Hero Current Weather Card -->
                 <div id="hero-card" class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 transition-all duration-700">
-                    <!-- Decorative background circles -->
                     <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
                     <div class="absolute -bottom-20 -right-10 w-64 h-64 rounded-full bg-amber-300/20 blur-3xl pointer-events-none"></div>
 
                     <div class="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
                                 <span id="city-part-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md">باشووری کوردستان</span>
+                                <span id="city-elevation-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-black/20 backdrop-blur-md flex items-center gap-1">
+                                    <i data-lucide="mountain" class="w-3 h-3"></i>
+                                    <span>550 م</span>
+                                </span>
                                 <span id="last-updated" class="text-xs text-white/80">ئێستا</span>
                             </div>
                             <div class="flex items-center gap-3">
                                 <h2 id="current-city-name" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                                    هەولێر
+                                    قەڵادزێ
                                 </h2>
-                                <!-- Favorite Star Toggle Button -->
                                 <button onclick="toggleFavoriteCurrentCity()" id="fav-toggle-btn" title="زیادکردن بۆ دڵخوازەکان" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md transition cursor-pointer">
                                     <i data-lucide="star" id="fav-star-icon" class="w-5 h-5 text-white"></i>
                                 </button>
                             </div>
-                            <p id="current-date" class="text-sm text-white/85 mt-1">سێشەممە، ٨ی کانوونی یەکەم</p>
+                            <p id="current-date" class="text-sm text-white/90 mt-1">سێشەممە، ٨ی کانوونی یەکەم</p>
 
                             <div class="mt-6 flex items-baseline gap-4">
                                 <span id="current-temp" class="text-6xl sm:text-7xl font-extrabold tracking-tighter">--°</span>
                                 <div>
-                                    <p id="current-condition" class="text-xl font-bold">خۆرەتاو</p>
-                                    <p class="text-sm text-white/80">
-                                        بەرزترین: <span id="today-max" class="font-bold">--°</span> • نزمترین: <span id="today-min" class="font-bold">--°</span>
+                                    <p id="current-condition" class="text-xl font-bold">ساماڵ و خۆرەتاو</p>
+                                    <p class="text-sm text-white/85 mt-0.5">
+                                        هەستپێکراو: <span id="feels-like" class="font-bold">--°</span> • 
+                                        بەرز: <span id="today-max" class="font-bold">--°</span> / 
+                                        نزم: <span id="today-min" class="font-bold">--°</span>
                                     </p>
                                 </div>
                             </div>
@@ -256,47 +277,59 @@
 
                         <!-- Animated Weather Illustration -->
                         <div class="self-center sm:self-auto flex flex-col items-center justify-center bg-white/15 backdrop-blur-md p-5 rounded-3xl border border-white/20 animate-float">
-                            <div id="hero-weather-icon" class="w-24 h-24 flex items-center justify-center">
-                                <!-- Dynamic SVG injected here -->
-                            </div>
+                            <div id="hero-weather-icon" class="w-24 h-24 flex items-center justify-center"></div>
                         </div>
                     </div>
 
-                    <!-- Quick Metrics Bar inside Hero -->
-                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/20">
-                        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
-                            <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
-                                <i data-lucide="thermometer" class="w-4 h-4"></i>
-                                <span>هەستپێکراو</span>
-                            </div>
-                            <p id="feels-like" class="text-lg font-bold">--°</p>
-                        </div>
+                    <!-- 6 Detailed Metric Cards inside Hero -->
+                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/20">
                         <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
                             <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
                                 <i data-lucide="droplets" class="w-4 h-4"></i>
-                                <span>شێ</span>
+                                <span>ڕێژەی شێ</span>
                             </div>
-                            <p id="humidity" class="text-lg font-bold">--%</p>
+                            <p id="humidity" class="text-base sm:text-lg font-bold">--%</p>
                         </div>
                         <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
                             <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
                                 <i data-lucide="wind" class="w-4 h-4"></i>
-                                <span>خێرایی با</span>
+                                <span>خێرایی و ئاراستەی با</span>
                             </div>
-                            <p id="wind-speed" class="text-lg font-bold">-- کم/ک</p>
+                            <p id="wind-speed" class="text-base sm:text-lg font-bold">-- کم/ک</p>
                         </div>
                         <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
                             <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
-                                <i data-lucide="eye" class="w-4 h-4"></i>
-                                <span>مەودای بینین</span>
+                                <i data-lucide="gauge" class="w-4 h-4"></i>
+                                <span>پەستانی هەوا</span>
                             </div>
-                            <p id="visibility" class="text-lg font-bold">-- کم</p>
+                            <p id="pressure" class="text-base sm:text-lg font-bold">-- hPa</p>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                            <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
+                                <i data-lucide="cloud" class="w-4 h-4"></i>
+                                <span>پەڵەهەور / بینین</span>
+                            </div>
+                            <p id="visibility" class="text-base sm:text-lg font-bold">--%</p>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                            <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
+                                <i data-lucide="sun-medium" class="w-4 h-4"></i>
+                                <span>تیشکی UV</span>
+                            </div>
+                            <p id="hero-uv" class="text-base sm:text-lg font-bold">--</p>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm">
+                            <div class="flex items-center gap-1.5 text-white/75 text-xs mb-1">
+                                <i data-lucide="cloud-rain" class="w-4 h-4"></i>
+                                <span>ئەگەری باران/بەفر</span>
+                            </div>
+                            <p id="hero-precip" class="text-base sm:text-lg font-bold">--%</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Feature 6: Interactive Temperature & Rain Spline Chart + 24-Hour Hourly Forecast -->
-                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/50 dark:border-slate-800 shadow-sm">
+                <!-- 24-Hour SVG Temperature Curve & Hourly Forecast -->
+                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/60 dark:border-slate-800 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-bold flex items-center gap-2">
                             <i data-lucide="trending-up" class="w-5 h-5 text-sky-500"></i>
@@ -308,53 +341,71 @@
                         </div>
                     </div>
 
-                    <!-- Smooth SVG Spline Temperature & Rain Chart -->
-                    <div class="w-full h-36 mb-4 bg-slate-50/80 dark:bg-slate-950/50 rounded-2xl p-2 border border-slate-200/60 dark:border-slate-800/80 relative overflow-hidden">
+                    <div class="w-full h-36 mb-4 bg-slate-50/80 dark:bg-slate-950/60 rounded-2xl p-2 border border-slate-200/60 dark:border-slate-800/80 relative overflow-hidden">
                         <svg id="hourly-chart-svg" class="w-full h-full" preserveAspectRatio="none"></svg>
                     </div>
 
-                    <!-- Scrollable Hourly Cards -->
-                    <div id="hourly-container" class="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar">
-                        <!-- Hourly cards injected via JS -->
-                    </div>
+                    <div id="hourly-container" class="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
                 </div>
 
-                <!-- Feature 2B: Smart Daily Lifestyle & Travel Advice Cards -->
-                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/50 dark:border-slate-800 shadow-sm">
+                <!-- 4 Smart Daily Lifestyle & Travel Advice Cards -->
+                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/60 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-lg font-bold flex items-center gap-2">
                             <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
                             <span>ئامۆژگاری زیرەکی ڕۆژانە</span>
                         </h3>
-                        <span class="text-xs text-slate-400">بەپێی کەشی ئێستا</span>
+                        <span class="text-xs text-slate-400">بەپێی کەشی ئێستای شارەکە</span>
                     </div>
-                    <div id="smart-advice-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- 4 Advice Cards (Clothing, Driving, Travel/Picnic, Agriculture) injected via JS -->
+                    <div id="smart-advice-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <!-- Local Sub-Region & Elevation Temperature Table -->
+                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/60 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 id="subregion-heading" class="text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="mountain-snow" class="w-5 h-5 text-emerald-500"></i>
+                                <span>خشتەی کەشوهەوای ناوچە و دەوروبەر</span>
+                            </h3>
+                            <p id="subregion-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">بەراوردی پلەی گەرمی و بەرزی لە ئاستی دەریا بەپێی ناوچە هەڵبژێردراوەکە</p>
+                        </div>
+                        <span id="subregion-active-city" class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">قەڵادزێ</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                                    <th id="th-place" class="py-2.5 px-3 text-start font-bold">ناوچە / شارۆچکە</th>
+                                    <th id="th-elev" class="py-2.5 px-3 text-start font-bold">بەرزی</th>
+                                    <th id="th-diff" class="py-2.5 px-3 text-start font-bold">جیاوازی بەرزی</th>
+                                    <th id="th-cond" class="py-2.5 px-3 text-start font-bold">دۆخی کەش</th>
+                                    <th id="th-temp" class="py-2.5 px-3 text-end font-bold">پلەی گەرمی</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subregion-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-800/80"></tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- Feature 4: Air Quality (AQI), Sun Path Arc, UV Index & Moon Phase -->
+                <!-- Air Quality (AQI) & Sun/Moon Trajectory Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <!-- Sun Path Semi-Circle Arc Card -->
-                    <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/50 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <!-- Sun Path Arc & Moon Phase -->
+                    <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/60 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-bold flex items-center gap-2">
                                 <i data-lucide="sunrise" class="w-4 h-4 text-amber-500"></i>
-                                <span>خولگەی خۆر و قۆناغی مانگ</span>
+                                <span>خولگەی خۆر و مانگ</span>
                             </span>
-                            <span id="moon-phase-badge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 font-semibold">مانگی چواردە</span>
+                            <span id="moon-phase-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 font-semibold">مانگی چواردە</span>
                         </div>
 
-                        <!-- Animated SVG Sun Arc -->
                         <div class="relative w-full h-28 flex items-center justify-center my-1">
                             <svg id="sun-arc-svg" viewBox="0 0 220 115" class="w-full max-w-[240px] h-full overflow-visible">
-                                <!-- Horizon Line -->
                                 <line x1="15" y1="95" x2="205" y2="95" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="4 4"/>
-                                <!-- Background Arc -->
                                 <path d="M 25 95 A 85 85 0 0 1 195 95" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="4" stroke-linecap="round"/>
-                                <!-- Active Progress Arc -->
                                 <path id="sun-progress-arc" d="M 25 95 A 85 85 0 0 1 195 95" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="130"/>
-                                <!-- Sun Dot -->
                                 <g id="sun-dot-group" transform="translate(110, 10)">
                                     <circle cx="0" cy="0" r="10" fill="#FBBF24" fill-opacity="0.3" class="animate-ping-slow"/>
                                     <circle cx="0" cy="0" r="6" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
@@ -369,7 +420,7 @@
                             </div>
                             <div class="text-center">
                                 <span class="text-slate-400 block">قۆناغی مانگ</span>
-                                <span id="moon-phase-text" class="font-bold text-xs">مانگی نوێ</span>
+                                <span id="moon-phase-text" class="font-bold text-xs">مانگی چواردە</span>
                             </div>
                             <div class="text-left">
                                 <span class="text-slate-400 block">خۆرئاوابوون</span>
@@ -378,118 +429,110 @@
                         </div>
                     </div>
 
-                    <!-- Air Quality Index (AQI), UV & Pressure Card -->
-                    <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/50 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <!-- Air Quality Index (European AQI, PM2.5, PM10) -->
+                    <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/60 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-bold flex items-center gap-2">
-                                <i data-lucide="wind" class="w-4 h-4 text-emerald-500"></i>
-                                <span>کوالێتی هەوا (AQI) و تیشکی UV</span>
+                                <i data-lucide="leaf" class="w-4 h-4 text-emerald-500"></i>
+                                <span>کوالێتی هەوا (AQI)</span>
                             </span>
                             <span id="aqi-status-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">زۆر پاکە</span>
                         </div>
 
-                        <!-- AQI Meter Bar -->
                         <div class="my-2">
-                            <div class="flex items-baseline justify-between mb-1.5">
-                                <span id="aqi-value" class="text-3xl font-extrabold text-emerald-500">28</span>
-                                <span class="text-xs text-slate-400">پێوەری US AQI</span>
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span id="aqi-value" class="text-3xl font-extrabold text-emerald-500">--</span>
+                                <span class="text-xs text-slate-400">پێوەری ئەوروپی (EAQI)</span>
                             </div>
                             <div class="w-full h-2.5 rounded-full bg-gradient-to-l from-rose-500 via-amber-400 to-emerald-500 relative">
-                                <div id="aqi-marker" class="w-4 h-4 rounded-full bg-white border-2 border-slate-900 shadow-md absolute top-1/2 -translate-y-1/2 transition-all duration-500" style="right: 12%;"></div>
+                                <div id="aqi-marker" class="w-4 h-4 rounded-full bg-white border-2 border-slate-900 shadow-md absolute top-1/2 -translate-y-1/2 transition-all duration-500" style="right: 15%;"></div>
                             </div>
                         </div>
 
-                        <!-- UV & Pressure Sub-row -->
                         <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs">
                             <div class="bg-slate-100/80 dark:bg-slate-800/70 p-2.5 rounded-xl">
-                                <span class="text-slate-400 block mb-0.5">تیشکی سەروو بنەوشەیی (UV)</span>
-                                <span id="uv-index-val" class="font-extrabold text-sm text-amber-500">3 (مامناوەند)</span>
+                                <span class="text-slate-400 block mb-0.5">گەردیلەی PM2.5</span>
+                                <span id="pm25-val" class="font-extrabold text-sm">-- µg/m³</span>
                             </div>
                             <div class="bg-slate-100/80 dark:bg-slate-800/70 p-2.5 rounded-xl">
-                                <span class="text-slate-400 block mb-0.5">پەستانی هەوا</span>
-                                <span id="pressure" class="font-extrabold text-sm">1016 hPa</span>
+                                <span class="text-slate-400 block mb-0.5">گەردیلەی PM10</span>
+                                <span id="pm10-val" class="font-extrabold text-sm">-- µg/m³</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right/Bottom Column: Interactive Kurdistan Radar Map & 7-Day Forecast (5 cols) -->
+            <!-- Right Column: Interactive Kurdistan Radar & 7-Day Forecast (5 Cols) -->
             <div class="lg:col-span-5 flex flex-col gap-6">
                 
-                <!-- Feature 1: Interactive Kurdistan Radar & Live Weather Map -->
-                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/50 dark:border-slate-800 shadow-sm">
+                <!-- Interactive SVG Radar & Live Map -->
+                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-5 border border-white/60 dark:border-slate-800 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
                             <i data-lucide="radar" class="w-5 h-5 text-sky-500"></i>
                             <span>ڕادار و نەخشەی زیندووی کوردستان</span>
                         </h3>
-                        <!-- Map Layer Toggles -->
                         <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
                             <button onclick="setRadarLayer('temp')" id="layer-temp" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white transition cursor-pointer">گەرمی</button>
                             <button onclick="setRadarLayer('wind')" id="layer-wind" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">با</button>
-                            <button onclick="setRadarLayer('rain')" id="layer-rain" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">باران و هەور</button>
+                            <button onclick="setRadarLayer('rain')" id="layer-rain" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">باران/بەفر</button>
                         </div>
                     </div>
 
-                    <!-- Interactive Map Container -->
                     <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/60 shadow-inner select-none">
-                        <!-- Stylized Topographic Kurdistan Map SVG Backdrop -->
                         <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
                             <defs>
                                 <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.25"/>
+                                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
                                     <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
                                 </radialGradient>
                                 <pattern id="gridPattern" width="25" height="25" patternUnits="userSpaceOnUse">
-                                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.4"/>
+                                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.45"/>
                                 </pattern>
                             </defs>
-                            <!-- Base & Grid -->
                             <rect width="400" height="320" fill="#0b1324"/>
                             <rect width="400" height="320" fill="url(#gridPattern)"/>
-                            <circle cx="200" cy="160" r="150" fill="url(#radarGlow)"/>
+                            <circle cx="200" cy="160" r="155" fill="url(#radarGlow)"/>
                             
-                            <!-- Stylized Greater Kurdistan Regional Silhouette -->
-                            <path d="M 65 145 Q 95 110 140 95 Q 190 60 255 68 Q 305 85 315 135 Q 335 185 320 245 Q 275 270 245 245 Q 215 215 185 185 Q 130 175 65 145 Z" 
-                                  fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55" stroke-dasharray="4 2"/>
+                            <!-- Greater Kurdistan Silhouette -->
+                            <path d="M 55 150 Q 85 112 135 95 Q 190 58 258 66 Q 308 85 320 138 Q 338 188 320 245 Q 275 270 242 245 Q 212 215 182 185 Q 125 178 55 150 Z" 
+                                  fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="4 2"/>
                             
-                            <!-- Lake Van & Lake Urmia Stylized Shapes -->
+                            <!-- Lake Van & Lake Urmia -->
                             <ellipse cx="222" cy="92" rx="14" ry="8" fill="#0284c7" fill-opacity="0.55" transform="rotate(-15 222 92)"/>
                             <ellipse cx="282" cy="128" rx="9" ry="18" fill="#0284c7" fill-opacity="0.55" transform="rotate(-10 282 128)"/>
 
-                            <!-- Radar Concentric Rings -->
-                            <circle cx="205" cy="160" r="55" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1"/>
-                            <circle cx="205" cy="160" r="110" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1"/>
-                            <circle cx="205" cy="160" r="165" fill="none" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1"/>
+                            <!-- Radar Rings -->
+                            <circle cx="205" cy="160" r="55" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1"/>
+                            <circle cx="205" cy="160" r="110" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1"/>
+                            <circle cx="205" cy="160" r="165" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1"/>
 
-                            <!-- Region Labels on Map -->
-                            <text x="145" y="105" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.7">باکوور</text>
-                            <text x="95" y="152" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.7">ڕۆژئاوا</text>
-                            <text x="235" y="182" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.7">باشوور</text>
-                            <text x="292" y="195" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.7">ڕۆژهەڵات</text>
+                            <!-- Region Labels -->
+                            <text x="142" y="104" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.75">باکوور</text>
+                            <text x="88" y="155" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.75">ڕۆژئاوا</text>
+                            <text x="235" y="185" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.75">باشوور</text>
+                            <text x="292" y="195" fill="#94a3b8" font-size="9" font-weight="bold" opacity="0.75">ڕۆژهەڵات</text>
                         </svg>
 
-                        <!-- Animated Wind & Rain Particle Canvas -->
+                        <!-- Animated Radar & Particle Canvas -->
                         <canvas id="radar-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-                        <!-- Interactive City Pins Overlay -->
-                        <div id="radar-pins-container" class="absolute inset-0">
-                            <!-- City pins injected via JS -->
-                        </div>
+                        <!-- Interactive City Pins -->
+                        <div id="radar-pins-container" class="absolute inset-0"></div>
 
-                        <!-- Radar Legend Bottom Bar -->
-                        <div class="absolute bottom-2 right-2 left-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/75 backdrop-blur-md text-[11px] text-slate-300 border border-white/10">
+                        <!-- Bottom Map Legend -->
+                        <div class="absolute bottom-2 right-2 left-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md text-[11px] text-slate-300 border border-white/10">
                             <span id="radar-legend-text">کرتە لە هەر شارێک بکە بۆ بینینی کەشوهەواکەی</span>
-                            <span class="flex items-center gap-1 text-emerald-400 font-bold">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> زیندوو
+                            <span class="flex items-center gap-1.5 text-emerald-400 font-bold shrink-0">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ڕاداری زیندوو
                             </span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 7-Day Daily Forecast Card -->
-                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/50 dark:border-slate-800 shadow-sm flex-1 flex flex-col justify-between">
+                <div class="bg-white/80 dark:bg-slate-900/80 glass-card rounded-3xl p-6 border border-white/60 dark:border-slate-800 shadow-sm flex-1 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="text-lg font-bold flex items-center gap-2">
@@ -499,16 +542,12 @@
                             <span class="text-xs px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold">هەموو هەفتەکە</span>
                         </div>
 
-                        <div id="daily-container" class="flex flex-col gap-2.5">
-                            <!-- 7-Day forecast rows injected via JS -->
-                        </div>
+                        <div id="daily-container" class="flex flex-col gap-2.5"></div>
                     </div>
 
-                    <!-- Footer Note inside card -->
-                    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 text-center">
-                        <p class="text-xs text-slate-400">
-                            سەرچاوەی داتاکان: Open-Meteo API • تایبەت بە شارەکانی کوردستان
-                        </p>
+                    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                        <span>سەرچاوە: Open-Meteo Live Weather & AQ API</span>
+                        <span class="font-semibold text-slate-500 dark:text-slate-300">گەشەپێدان: Hama Dev</span>
                     </div>
                 </div>
             </div>
@@ -516,10 +555,9 @@
         </main>
     </div>
 
-    <!-- Feature 3: City Comparison Modal -->
+    <!-- Compare Cities Modal -->
     <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <!-- Modal Header -->
             <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center">
@@ -527,7 +565,7 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-extrabold">بەراوردکردنی کەش و هەوای شارەکان</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">دوو یان سێ شاری کوردستان هەڵبژێرە بۆ بەراوردکردنی زیندوو</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">تا ٣ شاری کوردستان هەڵبژێرە بۆ بەراوردکردنی زیندوو</p>
                     </div>
                 </div>
                 <button onclick="closeCompareModal()" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer">
@@ -535,7 +573,6 @@
                 </button>
             </div>
 
-            <!-- City Selectors Row -->
             <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-100/50 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800">
                 <div>
                     <label class="text-xs font-bold text-slate-500 mb-1 block">شاری یەکەم</label>
@@ -551,82 +588,331 @@
                 </div>
             </div>
 
-            <!-- Comparison Results Grid -->
-            <div id="compare-cards-container" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <!-- Populated dynamically -->
+            <div id="compare-cards-container" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+    </div>
+
+    <!-- PWA Install & Offline Guide Modal -->
+    <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-emerald-500/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="pwa-modal-title" class="text-base sm:text-lg font-extrabold">دابەزاندنی وەک ئەپ لەسەر مۆبایل (PWA)</h3>
+                        <p id="pwa-modal-sub" class="text-xs text-slate-500 dark:text-slate-400">خێراتر، بێ هێڵی گەورە و لەسەر شاشەی سەرەکی</p>
+                    </div>
+                </div>
+                <button onclick="closePwaModal()" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm">
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 space-y-1.5">
+                    <div id="pwa-sw-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Manifest و Service Worker چالاک کراون</div>
+                    <p id="pwa-guide-android" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">• لە ئەندرۆید / Chrome: کرتە لە سێ خاڵەکەی سەرەوە (⋮) بکە و «Install app» یان «Add to Home screen» هەڵبژێرە.</p>
+                    <p id="pwa-guide-ios" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">• لە ئایفۆن / Safari: کرتە لە دوگمەی Share بکە و «Add to Home Screen» دابگرە.</p>
+                    <p id="pwa-guide-desktop" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">• لە کۆمپیوتەر: لە ناو گۆشەی ڕاست یان چەپی ناونیشانی وێبگەڕ ئایکۆنی دابەزاندنی ئەپ دابگرە.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button id="pwa-install-trigger" onclick="triggerNativeInstall()" class="hidden px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition cursor-pointer">
+                        دامەزراندنی ڕاستەوخۆ
+                    </button>
+                    <button onclick="closePwaModal()" id="pwa-close-btn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer">
+                        تێگەیشتم
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // 1. KURDISTAN CITIES DATABASE (24 CITIES)
+        // 1. COMPLETE 24 KURDISTAN CITIES & SUB-REGIONS
         // ==========================================
         const kurdistanCities = [
-            // باشووری کوردستان (Bashur)
-            { id: 'qaladiza', name: 'قەڵادزێ', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.1833, lon: 45.1258 },
-            { id: 'erbil', name: 'هەولێر', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.1911, lon: 44.0092 },
-            { id: 'sulaymaniyah', name: 'سلێمانی', region: 'bashur', regionName: 'باشووری کوردستان', lat: 35.5613, lon: 45.4304 },
-            { id: 'duhok', name: 'دهۆک', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.8669, lon: 42.9503 },
-            { id: 'kirkuk', name: 'کەرکوک', region: 'bashur', regionName: 'باشووری کوردستان', lat: 35.4681, lon: 44.3922 },
-            { id: 'halabja', name: 'هەڵەبجە', region: 'bashur', regionName: 'باشووری کوردستان', lat: 35.1778, lon: 45.9861 },
-            { id: 'zakho', name: 'زاخۆ', region: 'bashur', regionName: 'باشووری کوردستان', lat: 37.1436, lon: 42.6859 },
-            { id: 'soran', name: 'سۆران', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.6532, lon: 44.5441 },
-            { id: 'ranya', name: 'ڕانیە', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.2551, lon: 44.8824 },
-            { id: 'koya', name: 'کۆیە', region: 'bashur', regionName: 'باشووری کوردستان', lat: 36.0829, lon: 44.6287 },
-            { id: 'kalar', name: 'کەلار', region: 'bashur', regionName: 'باشووری کوردستان', lat: 34.6227, lon: 45.3186 },
-            { id: 'chamchamal', name: 'چەمچەماڵ', region: 'bashur', regionName: 'باشووری کوردستان', lat: 35.5333, lon: 44.8333 },
+            // باشووری کوردستان (12 شار)
+            { id: 'qaladiza', name: 'قەڵادزێ', kmrName: 'Qeladizê', enName: 'Qaladiza', latin: 'qaladiza qaladze', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.1833, lon: 45.1258, elev: 550 },
+            { id: 'erbil', name: 'هەولێر', kmrName: 'Hewlêr', enName: 'Erbil', latin: 'erbil hawler', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.1911, lon: 44.0092, elev: 414 },
+            { id: 'sulaymaniyah', name: 'سلێمانی', kmrName: 'Silêmanî', enName: 'Sulaymaniyah', latin: 'sulaymaniyah slemani', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 35.5613, lon: 45.4304, elev: 882 },
+            { id: 'duhok', name: 'دهۆک', kmrName: 'Duhok', enName: 'Duhok', latin: 'duhok duhok', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.8669, lon: 42.9503, elev: 565 },
+            { id: 'halabja', name: 'هەڵەبجە', kmrName: 'Helebce', enName: 'Halabja', latin: 'halabja', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 35.1778, lon: 45.9861, elev: 721 },
+            { id: 'kirkuk', name: 'کەرکووک', kmrName: 'Kerkûk', enName: 'Kirkuk', latin: 'kirkuk karkuk', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 35.4681, lon: 44.3922, elev: 350 },
+            { id: 'zakho', name: 'زاخۆ', kmrName: 'Zaxo', enName: 'Zakho', latin: 'zakho zaxo', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 37.1436, lon: 42.6859, elev: 440 },
+            { id: 'soran', name: 'سۆران', kmrName: 'Soran', enName: 'Soran', latin: 'soran', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.6532, lon: 44.5441, elev: 680 },
+            { id: 'ranya', name: 'ڕانیە', kmrName: 'Ranya', enName: 'Ranya', latin: 'ranya rania', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.2551, lon: 44.8824, elev: 580 },
+            { id: 'kalar', name: 'کەلار', kmrName: 'Kelar', enName: 'Kalar', latin: 'kalar', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 34.6292, lon: 45.3222, elev: 230 },
+            { id: 'akre', name: 'ئاکرێ', kmrName: 'Akrê', enName: 'Akre', latin: 'akre aqrah', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.7414, lon: 43.8933, elev: 690 },
+            { id: 'shingal', name: 'شنگال', kmrName: 'Şingal', enName: 'Shingal', latin: 'shingal sinjar', region: 'bashur', regionName: 'باشووری کوردستان', kmrRegion: 'Başûrê Kurdistanê', enRegion: 'Bashur (South)', lat: 36.3209, lon: 41.8754, elev: 522 },
 
-            // باکووری کوردستان (Bakur)
-            { id: 'amed', name: 'ئامەد', region: 'bakur', regionName: 'باکووری کوردستان', lat: 37.9144, lon: 40.2306 },
-            { id: 'wan', name: 'وان', region: 'bakur', regionName: 'باکووری کوردستان', lat: 38.4891, lon: 43.4089 },
-            { id: 'mardin', name: 'ماردین', region: 'bakur', regionName: 'باکووری کوردستان', lat: 37.3212, lon: 40.7245 },
-            { id: 'riha', name: 'رحا', region: 'bakur', regionName: 'باکووری کوردستان', lat: 37.1591, lon: 38.7969 },
+            // باکووری کوردستان (4 شار)
+            { id: 'amed', name: 'ئامەد', kmrName: 'Amed', enName: 'Amed', latin: 'amed diyarbakir', region: 'bakur', regionName: 'باکووری کوردستان', kmrRegion: 'Bakurê Kurdistanê', enRegion: 'Bakur (North)', lat: 37.9144, lon: 40.2306, elev: 675 },
+            { id: 'wan', name: 'وان', kmrName: 'Wan', enName: 'Wan', latin: 'wan van', region: 'bakur', regionName: 'باکووری کوردستان', kmrRegion: 'Bakurê Kurdistanê', enRegion: 'Bakur (North)', lat: 38.4891, lon: 43.4089, elev: 1730 },
+            { id: 'mardin', name: 'ماردین', kmrName: 'Mêrdîn', enName: 'Mardin', latin: 'mardin merdin', region: 'bakur', regionName: 'باکووری کوردستان', kmrRegion: 'Bakurê Kurdistanê', enRegion: 'Bakur (North)', lat: 37.3212, lon: 40.7245, elev: 1083 },
+            { id: 'urfa', name: 'ئورفا', kmrName: 'Riha', enName: 'Urfa', latin: 'urfa sanliurfa riha', region: 'bakur', regionName: 'باکووری کوردستان', kmrRegion: 'Bakurê Kurdistanê', enRegion: 'Bakur (North)', lat: 37.1674, lon: 38.7955, elev: 518 },
 
-            // ڕۆژهەڵاتی کوردستان (Rojhelat)
-            { id: 'mahabad', name: 'مەهاباد', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', lat: 36.7631, lon: 45.7222 },
-            { id: 'sna', name: 'سنە', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', lat: 35.3149, lon: 46.9988 },
-            { id: 'kermanshah', name: 'کرماشان', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', lat: 34.3142, lon: 47.0650 },
-            { id: 'bokan', name: 'بۆکان', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', lat: 36.5210, lon: 46.2089 },
-            { id: 'saqqez', name: 'سەقز', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', lat: 36.2499, lon: 46.2735 },
+            // ڕۆژهەڵاتی کوردستان (5 شار)
+            { id: 'mahabad', name: 'مهاباد', kmrName: 'Mehabad', enName: 'Mahabad', latin: 'mahabad', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', kmrRegion: 'Rojhilatê Kurdistanê', enRegion: 'Rojhelat (East)', lat: 36.7631, lon: 45.7222, elev: 1320 },
+            { id: 'sna', name: 'سنە', kmrName: 'Sine', enName: 'Sanandaj', latin: 'sna sanandaj', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', kmrRegion: 'Rojhilatê Kurdistanê', enRegion: 'Rojhelat (East)', lat: 35.3149, lon: 46.9988, elev: 1538 },
+            { id: 'kermanshah', name: 'کرماشان', kmrName: 'Kirmanşan', enName: 'Kermanshah', latin: 'kermanshah kirmashan', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', kmrRegion: 'Rojhilatê Kurdistanê', enRegion: 'Rojhelat (East)', lat: 34.3142, lon: 47.0650, elev: 1350 },
+            { id: 'urmia', name: 'ورمێ', kmrName: 'Urmiye', enName: 'Urmia', latin: 'urmia urmiye', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', kmrRegion: 'Rojhilatê Kurdistanê', enRegion: 'Rojhelat (East)', lat: 37.5527, lon: 45.0761, elev: 1332 },
+            { id: 'saqqez', name: 'سەقز', kmrName: 'Seqiz', enName: 'Saqqez', latin: 'saqqez saqez', region: 'rojhelat', regionName: 'ڕۆژهەڵاتی کوردستان', kmrRegion: 'Rojhilatê Kurdistanê', enRegion: 'Rojhelat (East)', lat: 36.2499, lon: 46.2735, elev: 1476 },
 
-            // ڕۆژئاوای کوردستان (Rojava)
-            { id: 'qamishlo', name: 'قامیشلۆ', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', lat: 37.0532, lon: 41.2262 },
-            { id: 'kobani', name: 'کۆبانی', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', lat: 36.8909, lon: 38.3535 },
-            { id: 'afrin', name: 'عەفرین', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', lat: 36.5119, lon: 36.8695 }
+            // ڕۆژئاوای کوردستان (3 شار)
+            { id: 'qamishlo', name: 'قامیشلۆ', kmrName: 'Qamişlo', enName: 'Qamishlo', latin: 'qamishlo qamishli', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', kmrRegion: 'Rojavayê Kurdistanê', enRegion: 'Rojava (West)', lat: 37.0532, lon: 41.2262, elev: 455 },
+            { id: 'kobani', name: 'کۆبانێ', kmrName: 'Kobanî', enName: 'Kobani', latin: 'kobani kobane', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', kmrRegion: 'Rojavayê Kurdistanê', enRegion: 'Rojava (West)', lat: 36.8909, lon: 38.3535, elev: 520 },
+            { id: 'afrin', name: 'عەفرین', kmrName: 'Efrîn', enName: 'Afrin', latin: 'afrin efrin', region: 'rojava', regionName: 'ڕۆژئاوای کوردستان', kmrRegion: 'Rojavayê Kurdistanê', enRegion: 'Rojava (West)', lat: 36.5119, lon: 36.8695, elev: 270 }
+        ];
+
+        // Sub-region local places around Qaladiza / Pishdar / Bitwen and nearby districts
+        const pishdarBitwenSubregions = [
+            { id: 'qaladiza_center', name: 'قەڵادزێ (سەنتەر)', kmrName: 'Qeladizê (Navend)', enName: 'Qaladiza Center', elev: 550, lat: 36.1833, lon: 45.1258 },
+            { id: 'ranya_town', name: 'ڕانیە', kmrName: 'Ranya', enName: 'Ranya', elev: 580, lat: 36.2551, lon: 44.8824 },
+            { id: 'haji_awa', name: 'حاجیاوا', kmrName: 'Hecîawa', enName: 'Haji Awa', elev: 525, lat: 36.2194, lon: 44.8264 },
+            { id: 'chwarqurna', name: 'چوارقوڕنە', kmrName: 'Çwarqurne', enName: 'Chwarqurna', elev: 540, lat: 36.2242, lon: 44.7575 },
+            { id: 'sangasar', name: 'سەنگەسەر', kmrName: 'Sengeser', enName: 'Sangasar', elev: 690, lat: 36.3100, lon: 45.0550 },
+            { id: 'marga', name: 'مەرگە', kmrName: 'Merge', enName: 'Marga', elev: 1180, lat: 36.1400, lon: 45.2850 },
+            { id: 'hero_pishdar', name: 'هێرۆ (بناری قەندیل)', kmrName: 'Hêro (Qendîl)', enName: 'Hero (Qandil Foothills)', elev: 1320, lat: 36.3800, lon: 45.0300 }
         ];
 
         // ==========================================
-        // 2. APPLICATION STATE & CACHE
+        // 2. MULTI-LANGUAGE DICTIONARY (CKB / KMR / EN)
         // ==========================================
-        let savedFavorites = JSON.parse(localStorage.getItem('kurd_weather_favs') || '["qaladiza", "erbil", "sulaymaniyah"]');
-
-        let state = {
-            selectedCity: kurdistanCities[0], // Default: Qaladiza (قەڵادزێ)
-            unit: 'C', // 'C' or 'F'
-            weatherData: null,
-            isOffline: false,
-            favorites: savedFavorites,
-            radarLayer: 'temp', // 'temp' | 'wind' | 'rain'
-            cityCache: {} // Stores live/estimated snapshot for all 24 cities for Radar & Comparison
+        const i18n = {
+            ckb: {
+                dir: 'rtl',
+                title: 'کەش و هەوای کوردستان | پێشبینی زیندوو و ڕادار',
+                brand: 'کەش و هەوای کوردستان',
+                liveBadge: 'داتای زیندوو • Open-Meteo',
+                fallbackBadge: 'داتای وەرزی یەدەگ',
+                subtitle: 'پێشبینی کاتژمێری، ٧ ڕۆژە و ڕاداری زیندوو بۆ ٢٤ شاری کوردستان',
+                searchPlaceholder: 'گەڕان بەدوای شاردا (قەڵادزێ، هەولێر، ئامەد، مهاباد، قامیشلۆ)...',
+                compareBtn: 'بەراوردکردنی شارەکان',
+                pwaBtn: 'ئەپ / PWA',
+                pwaMobile: 'دابەزاندن (PWA)',
+                favLabel: 'شارە دڵخوازەکان:',
+                regionAll: 'هەموو (٢٤)',
+                regionBashur: 'باشوور (١٢)',
+                regionBakur: 'باکوور (٤)',
+                regionRojhelat: 'ڕۆژهەڵات (٥)',
+                regionRojava: 'ڕۆژئاوا (٣)',
+                feelsLike: 'هەستپێکراو',
+                high: 'بەرز',
+                low: 'نزم',
+                humidity: 'ڕێژەی شێ',
+                wind: 'خێرایی و ئاراستەی با',
+                pressure: 'پەستانی هەوا',
+                cloudCover: 'پەڵەهەور / بینین',
+                uv: 'تیشکی UV',
+                precip: 'ئەگەری باران/بەفر',
+                hourlyTitle: 'گرافیک و پێشبینی ٢٤ کاتژمێری داهاتوو',
+                tempLegend: 'پلەی گەرمی',
+                precipLegend: 'ئەگەری باران',
+                adviceTitle: 'ئامۆژگاری زیرەکی ڕۆژانە',
+                adviceSub: 'بەپێی کەشی ئێستای شارەکە',
+                subregionTitle: 'خشتەی کەشوهەوای ناوچە و دەوروبەر',
+                subregionSub: 'بەراوردی پلەی گەرمی و بەرزی لە ئاستی دەریا بەپێی ناوچە هەڵبژێردراوەکە',
+                thPlace: 'ناوچە / شارۆچکە',
+                thElev: 'بەرزی',
+                thDiff: 'جیاوازی بەرزی',
+                thCond: 'دۆخی کەش',
+                thTemp: 'پلەی گەرمی',
+                sunMoonTitle: 'خولگەی خۆر و مانگ',
+                sunrise: 'خۆرهەڵاتن',
+                sunset: 'خۆرئاوابوون',
+                moonPhase: 'قۆناغی مانگ',
+                aqiTitle: 'کوالێتی هەوا (AQI)',
+                aqiScale: 'پێوەری ئەوروپی (EAQI)',
+                pm25: 'گەردیلەی PM2.5',
+                pm10: 'گەردیلەی PM10',
+                radarTitle: 'ڕادار و نەخشەی زیندووی کوردستان',
+                layerTemp: 'گەرمی',
+                layerWind: 'با',
+                layerRain: 'باران/بەفر',
+                dailyTitle: 'پێشبینی ٧ ڕۆژی هەفتە',
+                dailyBadge: 'هەموو هەفتەکە',
+                pwaModalTitle: 'دابەزاندنی وەک ئەپ لەسەر مۆبایل (PWA)',
+                pwaModalSub: 'خێراتر، بێ هێڵی گەورە و لەسەر شاشەی سەرەکی',
+                pwaAndroid: '• لە ئەندرۆید / Chrome: کرتە لە سێ خاڵەکەی سەرەوە (⋮) بکە و «Install app» یان «Add to Home screen» هەڵبژێرە.',
+                pwaIos: '• لە ئایفۆن / Safari: کرتە لە دوگمەی Share بکە و «Add to Home Screen» دابگرە.',
+                pwaDesktop: '• لە کۆمپیوتەر: لە ناو گۆشەی ناونیشانی وێبگەڕ ئایکۆنی دابەزاندنی ئەپ دابگرە.',
+                pwaClose: 'تێگەیشتم',
+                pwaInstallNow: 'دامەزراندنی ڕاستەوخۆ'
+            },
+            kmr: {
+                dir: 'ltr',
+                title: 'Hewaya Kurdistanê | Pêşbîniya Zindî û Radar',
+                brand: 'Hewaya Kurdistanê',
+                liveBadge: 'Daneyên Zindî • Open-Meteo',
+                fallbackBadge: 'Daneyên Cîgir',
+                subtitle: 'Pêşbîniya demjimêrî, 7 rojan û radara zindî ji bo 24 bajarên Kurdistanê',
+                searchPlaceholder: 'Li bajêrekî bigere (Qeladizê, Hewlêr, Amed, Mehabad, Qamişlo)...',
+                compareBtn: 'Berawirdkirina Bajêran',
+                pwaBtn: 'Sepan / PWA',
+                pwaMobile: 'Daxistin (PWA)',
+                favLabel: 'Bajarên Bijarte:',
+                regionAll: 'Hemû (24)',
+                regionBashur: 'Başûr (12)',
+                regionBakur: 'Bakur (4)',
+                regionRojhelat: 'Rojhilat (5)',
+                regionRojava: 'Rojava (3)',
+                feelsLike: 'Hestpêkirî',
+                high: 'Bilind',
+                low: 'Nizm',
+                humidity: 'Rêjeya Şilîyê',
+                wind: 'Lez û Arasteya Ba',
+                pressure: 'Pestoya Hewayê',
+                cloudCover: 'Ewrbûn / Dîtin',
+                uv: 'Tîrêja UV',
+                precip: 'Îhtimala Baran/Berfê',
+                hourlyTitle: 'Grafîk û Pêşbîniya 24 Demjimêrên Pêş',
+                tempLegend: 'Pileya Germahiyê',
+                precipLegend: 'Îhtimala Baranê',
+                adviceTitle: 'Şîretên Zîrek ên Rojane',
+                adviceSub: 'Li gorî hewaya niha ya bajêr',
+                subregionTitle: 'Tabloya Hewaya Dever û Derdorê',
+                subregionSub: 'Berawirdkirina germahî û bilindahiyê li gorî devera hilbijartî',
+                thPlace: 'Dever / Navçe',
+                thElev: 'Bilindahî',
+                thDiff: 'Cûdahiya Bilindahiyê',
+                thCond: 'Rewşa Hewayê',
+                thTemp: 'Germahî',
+                sunMoonTitle: 'Xeleka Roj û Heyvê',
+                sunrise: 'Hilatina Rojê',
+                sunset: 'Ava Bûna Rojê',
+                moonPhase: 'Qonaxa Heyvê',
+                aqiTitle: 'Qalîteya Hewayê (AQI)',
+                aqiScale: 'Pîvana Ewropî (EAQI)',
+                pm25: 'Perçeyên PM2.5',
+                pm10: 'Perçeyên PM10',
+                radarTitle: 'Radar û Nexşeya Zindî ya Kurdistanê',
+                layerTemp: 'Germahî',
+                layerWind: 'Ba',
+                layerRain: 'Baran/Berf',
+                dailyTitle: 'Pêşbîniya 7 Rojên Hefteyê',
+                dailyBadge: 'Hemû Hefte',
+                pwaModalTitle: 'Daxistina Wek Sepan li Ser Mobîlê (PWA)',
+                pwaModalSub: 'Zûtir, rehetir û li ser ekrana sereke',
+                pwaAndroid: '• Li Android / Chrome: Li ser sê xalan (⋮) bitikîne û «Install app» an «Add to Home screen» hilbijêre.',
+                pwaIos: '• Li iPhone / Safari: Bişkojka Share bitikîne û «Add to Home Screen» hilbijêre.',
+                pwaDesktop: '• Li Komputerê: Li barê navnîşanê îkona sazkirina sepanê bitikîne.',
+                pwaClose: 'Fêhm kir',
+                pwaInstallNow: 'Niha Saz Bike'
+            },
+            en: {
+                dir: 'ltr',
+                title: 'Kurdistan Weather | Live Forecast & Interactive Radar',
+                brand: 'Kurdistan Weather',
+                liveBadge: 'Live Data • Open-Meteo',
+                fallbackBadge: 'Seasonal Fallback',
+                subtitle: 'Hourly, 7-day forecast & live radar across 24 cities of Kurdistan',
+                searchPlaceholder: 'Search city (Qaladiza, Erbil, Amed, Mahabad, Qamishlo)...',
+                compareBtn: 'Compare Cities',
+                pwaBtn: 'App / PWA',
+                pwaMobile: 'Install (PWA)',
+                favLabel: 'Favorites:',
+                regionAll: 'All (24)',
+                regionBashur: 'Bashur (12)',
+                regionBakur: 'Bakur (4)',
+                regionRojhelat: 'Rojhelat (5)',
+                regionRojava: 'Rojava (3)',
+                feelsLike: 'Feels like',
+                high: 'High',
+                low: 'Low',
+                humidity: 'Humidity',
+                wind: 'Wind Speed & Dir',
+                pressure: 'Pressure',
+                cloudCover: 'Cloud Cover',
+                uv: 'UV Index',
+                precip: 'Rain / Snow Chance',
+                hourlyTitle: '24-Hour Temperature & Rain Chart',
+                tempLegend: 'Temperature',
+                precipLegend: 'Rain Chance',
+                adviceTitle: 'Smart Daily Advisories',
+                adviceSub: 'Tailored to current city conditions',
+                subregionTitle: 'Local Sub-Region & Elevation Table',
+                subregionSub: 'Temperature & elevation comparison around the active location',
+                thPlace: 'Sub-Region / Town',
+                thElev: 'Elevation',
+                thDiff: 'Elev. Diff',
+                thCond: 'Condition',
+                thTemp: 'Temp',
+                sunMoonTitle: 'Sun Orbit & Moon Phase',
+                sunrise: 'Sunrise',
+                sunset: 'Sunset',
+                moonPhase: 'Moon Phase',
+                aqiTitle: 'Air Quality (AQI)',
+                aqiScale: 'European AQI (EAQI)',
+                pm25: 'PM2.5 Particles',
+                pm10: 'PM10 Particles',
+                radarTitle: 'Kurdistan Live Radar & Weather Map',
+                layerTemp: 'Temp',
+                layerWind: 'Wind',
+                layerRain: 'Rain/Snow',
+                dailyTitle: '7-Day Forecast',
+                dailyBadge: 'Full Week',
+                pwaModalTitle: 'Install as Mobile / Desktop App (PWA)',
+                pwaModalSub: 'Fast access from your home screen',
+                pwaAndroid: '• Android / Chrome: Tap menu (⋮) and choose «Install app» or «Add to Home screen».',
+                pwaIos: '• iPhone / Safari: Tap Share and choose «Add to Home Screen».',
+                pwaDesktop: '• Desktop: Click the install icon in your browser address bar.',
+                pwaClose: 'Got it',
+                pwaInstallNow: 'Install Now'
+            }
         };
 
-        const kurdishDays = [
-            'یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'
-        ];
+        function getCityDisplayName(city, lang = state.lang) {
+            if (lang === 'en') return city.enName || city.name;
+            if (lang === 'kmr') return city.kmrName || city.name;
+            return city.name;
+        }
 
-        const kurdishMonths = [
-            'کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران',
-            'تەمموز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'
-        ];
+        function getCityRegionLabel(city, lang = state.lang) {
+            if (lang === 'en') return city.enRegion || city.regionName;
+            if (lang === 'kmr') return city.kmrRegion || city.regionName;
+            return city.regionName;
+        }
 
         // ==========================================
-        // 3. WMO WEATHER CODE TRANSLATION & ICONS
+        // 3. STATE & LOCALSTORAGE CACHE
         // ==========================================
+        const savedFavorites = JSON.parse(localStorage.getItem('kurd_weather_favs') || '["qaladiza", "erbil", "sulaymaniyah"]');
+        const savedCityCache = JSON.parse(localStorage.getItem('kurd_weather_cache') || '{}');
+        const savedLang = localStorage.getItem('kurd_weather_lang') || 'ckb';
+
+        const state = {
+            selectedCity: kurdistanCities[0], // قەڵادزێ
+            regionFilter: 'all',
+            unit: 'C',
+            lang: savedLang,
+            weatherData: null,
+            airQualityData: null,
+            lastUpdatedTime: null,
+            isOffline: false,
+            favorites: savedFavorites,
+            radarLayer: 'temp',
+            cityCache: savedCityCache,
+            deferredInstallPrompt: null
+        };
+
+        const kurdishDays = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+        const kurdishMonths = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمموز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'];
+
+        // ==========================================
+        // 3. WEATHER CODES, WIND DIRECTION & SVGs
+        // ==========================================
+        function getWindDirectionKurdish(deg) {
+            if (deg === undefined || deg === null) return '';
+            const dirs = ['باکوور', 'باکووری ڕۆژهەڵات', 'ڕۆژهەڵات', 'باشووری ڕۆژهەڵات', 'باشوور', 'باشووری ڕۆژئاوا', 'ڕۆژئاوا', 'باکووری ڕۆژئاوا'];
+            return dirs[Math.round(deg / 45) % 8];
+        }
+
         function getWeatherInfo(code, isDay = 1) {
             if (code === 0) {
                 return {
-                    label: isDay ? 'ئاسمان ساماڵ و خۆرەتاو' : 'ئاسمان ساماڵ و ڕوون',
+                    label: isDay ? 'ساماڵ و خۆرەتاو' : 'ساماڵ و ئاسمان ڕوون',
                     gradient: isDay ? 'from-sky-400 via-blue-500 to-indigo-600' : 'from-slate-800 via-indigo-950 to-slate-950',
                     icon: isDay ? getSunSVG() : getMoonSVG(),
                     smallIcon: isDay ? 'sun' : 'moon',
@@ -635,7 +921,7 @@
             }
             if (code === 1 || code === 2) {
                 return {
-                    label: 'کەمێک هەوراوی',
+                    label: 'نیمچە هەور',
                     gradient: isDay ? 'from-sky-500 via-blue-600 to-slate-700' : 'from-slate-800 via-slate-900 to-indigo-950',
                     icon: getPartlyCloudySVG(isDay),
                     smallIcon: 'cloud-sun',
@@ -644,7 +930,7 @@
             }
             if (code === 3) {
                 return {
-                    label: 'هەوری تەواو',
+                    label: 'هەوراوی',
                     gradient: 'from-slate-500 via-slate-600 to-slate-800',
                     icon: getCloudySVG(),
                     smallIcon: 'cloud',
@@ -653,16 +939,25 @@
             }
             if (code === 45 || code === 48) {
                 return {
-                    label: 'تەم و مژ',
+                    label: 'تەمومژ',
                     gradient: 'from-zinc-500 via-slate-600 to-zinc-800',
                     icon: getFogSVG(),
                     smallIcon: 'cloud-fog',
                     color: 'text-zinc-300'
                 };
             }
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+            if ((code >= 51 && code <= 57) || code === 80) {
                 return {
-                    label: code >= 63 ? 'بارانی بەخوڕ' : 'بارانبارین',
+                    label: 'بارانی سووک',
+                    gradient: 'from-blue-600 via-slate-700 to-indigo-900',
+                    icon: getRainSVG(),
+                    smallIcon: 'cloud-drizzle',
+                    color: 'text-sky-300'
+                };
+            }
+            if ((code >= 61 && code <= 67) || (code >= 81 && code <= 82)) {
+                return {
+                    label: code >= 65 ? 'بارانی بەخوڕ' : 'بارانبارین',
                     gradient: 'from-blue-700 via-slate-800 to-indigo-950',
                     icon: getRainSVG(),
                     smallIcon: 'cloud-rain',
@@ -680,7 +975,7 @@
             }
             if (code >= 95 && code <= 99) {
                 return {
-                    label: 'هەورەبروسکە و باران',
+                    label: 'هەورەبروسکە',
                     gradient: 'from-purple-900 via-slate-900 to-zinc-950',
                     icon: getThunderSVG(),
                     smallIcon: 'cloud-lightning',
@@ -770,39 +1065,53 @@
 
         function formatTemp(celsius) {
             if (celsius === null || celsius === undefined || isNaN(celsius)) return '--°';
-            let val = state.unit === 'C' ? celsius : (celsius * 9/5) + 32;
+            const val = state.unit === 'C' ? celsius : (celsius * 9/5) + 32;
             return `${Math.round(val)}°`;
         }
 
         // ==========================================
-        // 4. FETCH WEATHER DATA (OPEN-METEO + BATCH RADAR)
+        // 4. OPEN-METEO LIVE WEATHER & AIR QUALITY API
         // ==========================================
         async function fetchWeatherForCity(city) {
             const contentEl = document.getElementById('weather-content');
-            const refreshIcon = document.getElementById('refresh-icon');
+            const spinIcons = document.querySelectorAll('.refresh-spin-target');
             contentEl.style.opacity = '0.65';
-            if (refreshIcon) refreshIcon.classList.add('animate-spin');
+            spinIcons.forEach(ic => ic.classList.add('animate-spin'));
 
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,visibility&hourly=temperature_2m,weather_code,is_day,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max&timezone=auto`;
+            const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto`;
+            const airQualityUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}&current=european_aqi,pm10,pm2_5`;
 
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 7500);
+                const timeoutId = setTimeout(() => controller.abort(), 8500);
                 
-                const response = await fetch(url, { signal: controller.signal });
+                const [weatherRes, aqRes] = await Promise.all([
+                    fetch(weatherUrl, { signal: controller.signal }),
+                    fetch(airQualityUrl, { signal: controller.signal }).catch(() => null)
+                ]);
                 clearTimeout(timeoutId);
 
-                if (!response.ok) throw new Error('Network response was not ok');
-                const data = await response.json();
+                if (!weatherRes.ok) throw new Error('Open-Meteo API request failed');
+                const data = await weatherRes.json();
+                const aqData = (aqRes && aqRes.ok) ? await aqRes.json() : null;
                 
                 state.weatherData = data;
+                state.airQualityData = aqData;
+                state.lastUpdatedTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
                 state.isOffline = false;
+
                 document.getElementById('offline-banner').classList.add('hidden');
-                
-                // Update cache for this city
+                const liveBadge = document.getElementById('live-api-badge');
+                if (liveBadge) {
+                    liveBadge.className = 'flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25';
+                    liveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> داتای زیندوو • Open-Meteo`;
+                }
+
+                // Cache snapshot
                 state.cityCache[city.id] = {
                     temp: data.current.temperature_2m,
                     wind: data.current.wind_speed_10m,
+                    windDir: data.current.wind_direction_10m,
                     humidity: data.current.relative_humidity_2m,
                     code: data.current.weather_code,
                     isDay: data.current.is_day,
@@ -811,27 +1120,37 @@
                     precip: data.daily.precipitation_probability_max[0] || 0,
                     uv: data.daily.uv_index_max ? data.daily.uv_index_max[0] : 3
                 };
+                localStorage.setItem('kurd_weather_cache', JSON.stringify(state.cityCache));
 
                 renderWeatherUI();
                 renderRadarPins();
             } catch (error) {
-                console.warn('Using fallback weather data due to:', error);
+                console.warn('Fallback activated due to network/API issue:', error);
                 state.isOffline = true;
+                state.airQualityData = null;
+                state.lastUpdatedTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
                 document.getElementById('offline-banner').classList.remove('hidden');
+
+                const liveBadge = document.getElementById('live-api-badge');
+                if (liveBadge) {
+                    liveBadge.className = 'flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25';
+                    liveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> داتای وەرزی یەدەگ`;
+                }
+
                 state.weatherData = generateFallbackData(city);
                 renderWeatherUI();
                 renderRadarPins();
             } finally {
                 contentEl.style.opacity = '1';
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+                spinIcons.forEach(ic => ic.classList.remove('animate-spin'));
             }
         }
 
-        // Batch fetch current weather for all 24 Kurdistan cities for Radar & Comparison
+        // Batch fetch snapshot for all 24 Kurdistan cities for Radar & Comparison
         async function fetchAllCitiesSnapshot() {
             const lats = kurdistanCities.map(c => c.lat).join(',');
             const lons = kurdistanCities.map(c => c.lon).join(',');
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=1&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=1&timezone=auto`;
 
             try {
                 const res = await fetch(url);
@@ -844,6 +1163,7 @@
                             state.cityCache[city.id] = {
                                 temp: item.current.temperature_2m,
                                 wind: item.current.wind_speed_10m,
+                                windDir: item.current.wind_direction_10m,
                                 humidity: item.current.relative_humidity_2m,
                                 code: item.current.weather_code,
                                 isDay: item.current.is_day,
@@ -854,23 +1174,24 @@
                             };
                         }
                     });
+                    localStorage.setItem('kurd_weather_cache', JSON.stringify(state.cityCache));
                     renderRadarPins();
                 }
             } catch (e) {
-                // Populate realistic fallback estimates for all 24 cities
                 kurdistanCities.forEach((city, idx) => {
                     if (!state.cityCache[city.id]) {
-                        const base = Math.round(13 - (city.lat - 35.5) * 2.1);
+                        const base = Math.round(10 - (city.lat - 35.5) * 2.2 - (city.elev / 450));
                         state.cityCache[city.id] = {
                             temp: base,
                             wind: 10 + (idx % 12),
-                            humidity: 48 + (idx % 25),
-                            code: idx % 5 === 0 ? 61 : (idx % 3 === 0 ? 2 : 0),
+                            windDir: (idx * 45) % 360,
+                            humidity: 58 + (idx % 25),
+                            code: base <= 0 ? 71 : (idx % 4 === 0 ? 61 : (idx % 2 === 0 ? 2 : 0)),
                             isDay: 1,
                             max: base + 5,
                             min: base - 4,
-                            precip: idx % 5 === 0 ? 65 : 10,
-                            uv: 3
+                            precip: idx % 4 === 0 ? 65 : 15,
+                            uv: 2
                         };
                     }
                 });
@@ -879,7 +1200,7 @@
         }
 
         function generateFallbackData(city) {
-            const baseTemp = Math.round(13 - (city.lat - 35.5) * 2.1);
+            const baseTemp = Math.round(10 - (city.lat - 35.5) * 2.2 - (city.elev / 450));
             const now = new Date();
             const hourlyTime = [];
             const hourlyTemp = [];
@@ -893,11 +1214,12 @@
                 const hour = d.getHours();
                 const isDay = (hour >= 6 && hour <= 17) ? 1 : 0;
                 const diurnal = Math.sin(((hour - 6) / 24) * Math.PI * 2) * 4;
-                hourlyTemp.push(Math.round(baseTemp + diurnal));
-                const code = i % 7 === 0 ? 2 : (i % 11 === 0 ? 61 : 0);
+                const t = Math.round(baseTemp + diurnal);
+                hourlyTemp.push(t);
+                const code = t <= 0 ? 71 : (i % 7 === 0 ? 2 : (i % 11 === 0 ? 61 : 0));
                 hourlyCode.push(code);
                 hourlyIsDay.push(isDay);
-                hourlyPrecip.push(code === 61 ? 70 : (code === 2 ? 20 : 5));
+                hourlyPrecip.push(code === 61 || code === 71 ? 70 : (code === 2 ? 20 : 5));
             }
 
             const dailyTime = [];
@@ -908,7 +1230,7 @@
             const dailyUv = [];
             const sunrise = [];
             const sunset = [];
-            const sampleCodes = [0, 1, 2, 61, 3, 0, 1];
+            const sampleCodes = baseTemp <= 3 ? [71, 3, 2, 73, 1, 0, 2] : [1, 2, 61, 3, 0, 1, 2];
 
             for (let d = 0; d < 7; d++) {
                 const date = new Date(now.getTime() + d * 86400 * 1000);
@@ -916,21 +1238,23 @@
                 dailyMax.push(baseTemp + 4 + (d % 3));
                 dailyMin.push(baseTemp - 5 - (d % 2));
                 dailyCode.push(sampleCodes[d]);
-                dailyPrecip.push(sampleCodes[d] === 61 ? 75 : (sampleCodes[d] === 3 ? 25 : 5));
-                dailyUv.push(3 + (d % 3));
-                sunrise.push(`${date.toISOString().split('T')[0]}T06:52`);
-                sunset.push(`${date.toISOString().split('T')[0]}T16:58`);
+                dailyPrecip.push(sampleCodes[d] === 61 || sampleCodes[d] === 71 ? 75 : (sampleCodes[d] === 3 ? 25 : 10));
+                dailyUv.push(2 + (d % 2));
+                sunrise.push(`${date.toISOString().split('T')[0]}T06:58`);
+                sunset.push(`${date.toISOString().split('T')[0]}T16:52`);
             }
 
             return {
                 current: {
                     temperature_2m: baseTemp,
-                    apparent_temperature: baseTemp - 1,
-                    relative_humidity_2m: 54,
+                    apparent_temperature: baseTemp - 2,
+                    relative_humidity_2m: 62,
+                    precipitation: 0,
+                    cloud_cover: 35,
                     wind_speed_10m: 12.4,
-                    surface_pressure: 1016,
-                    visibility: 10000,
-                    weather_code: 1,
+                    wind_direction_10m: 315,
+                    pressure_msl: 1018,
+                    weather_code: baseTemp <= 0 ? 71 : 1,
                     is_day: 1
                 },
                 hourly: {
@@ -964,15 +1288,15 @@
             const current = data.current;
             const daily = data.daily;
             const hourly = data.hourly;
-
             const weatherInfo = getWeatherInfo(current.weather_code, current.is_day);
 
             // Hero Card Styling
             const heroCard = document.getElementById('hero-card');
             heroCard.className = `relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl bg-gradient-to-br ${weatherInfo.gradient} transition-all duration-700`;
 
-            document.getElementById('city-part-badge').textContent = city.regionName;
-            document.getElementById('current-city-name').textContent = city.name;
+            document.getElementById('city-part-badge').textContent = getCityRegionLabel(city);
+            document.getElementById('city-elevation-badge').innerHTML = `<i data-lucide="mountain" class="w-3 h-3"></i><span>${city.elev} ${state.lang === 'en' ? 'm' : 'م'}</span>`;
+            document.getElementById('current-city-name').textContent = getCityDisplayName(city);
             updateFavStarButton();
             
             const now = new Date();
@@ -980,37 +1304,48 @@
             const dayNum = now.getDate();
             const monthName = kurdishMonths[now.getMonth()];
             document.getElementById('current-date').textContent = `${dayName}، ${dayNum}ی ${monthName}`;
-            document.getElementById('last-updated').textContent = state.isOffline ? 'داتای یەدەگ' : 'نوێکراوەتەوە ئێستا';
+            const timeLabel = state.lastUpdatedTime ? ` (${state.lastUpdatedTime})` : '';
+            document.getElementById('last-updated').textContent = state.isOffline ? `داتای یەدەگ${timeLabel}` : `نوێکراوەتەوە${timeLabel}`;
 
             document.getElementById('current-temp').textContent = formatTemp(current.temperature_2m);
             document.getElementById('current-condition').textContent = weatherInfo.label;
+            document.getElementById('feels-like').textContent = formatTemp(current.apparent_temperature);
             document.getElementById('today-max').textContent = formatTemp(daily.temperature_2m_max[0]);
             document.getElementById('today-min').textContent = formatTemp(daily.temperature_2m_min[0]);
             document.getElementById('hero-weather-icon').innerHTML = weatherInfo.icon;
 
-            document.getElementById('feels-like').textContent = formatTemp(current.apparent_temperature);
+            // 6 Hero Metrics
             document.getElementById('humidity').textContent = `${Math.round(current.relative_humidity_2m)}%`;
-            document.getElementById('wind-speed').textContent = `${Math.round(current.wind_speed_10m)} کم/ک`;
-            const visKm = current.visibility ? Math.round(current.visibility / 1000) : 10;
-            document.getElementById('visibility').textContent = `${visKm} کم`;
-            document.getElementById('pressure').textContent = `${Math.round(current.surface_pressure)} hPa`;
+            const windDir = getWindDirectionKurdish(current.wind_direction_10m);
+            document.getElementById('wind-speed').textContent = `${Math.round(current.wind_speed_10m)} کم/ک ${windDir ? '• ' + windDir : ''}`;
+            const pressureVal = current.pressure_msl ?? 1016;
+            document.getElementById('pressure').textContent = `${Math.round(pressureVal)} hPa`;
+            const cloudPct = current.cloud_cover !== undefined ? `${Math.round(current.cloud_cover)}% هەور` : 'باش';
+            document.getElementById('visibility').textContent = cloudPct;
+            const uvVal = daily.uv_index_max ? Math.round(daily.uv_index_max[0]) : 3;
+            const uvLabel = uvVal <= 2 ? 'نزم' : (uvVal <= 5 ? 'مامناوەند' : (uvVal <= 7 ? 'بەرز' : 'زۆر بەرز'));
+            document.getElementById('hero-uv').textContent = `${uvVal} (${uvLabel})`;
+            const precipProb = daily.precipitation_probability_max[0] ?? 0;
+            document.getElementById('hero-precip').textContent = `${precipProb}%`;
 
-            // Feature 2: Smart Alerts & Daily Advice
+            // Smart Alerts & Advice
             updateSmartAlertsAndAdvice(current, daily, city);
 
-            // Feature 4: Sun Arc, Moon Phase, AQI & UV
-            updateSunArcAndAtmosphere(current, daily, city);
+            // Sun Arc, Moon Phase & Air Quality
+            updateSunArcAndAtmosphere(current, daily);
 
-            // Feature 6: Hourly Spline Chart & Cards
+            // Hourly Spline Chart & Cards
             renderHourlyForecastAndChart(hourly);
 
-            // 7-Day Daily Forecast
+            // Local Sub-Region & Elevation Table
+            renderSubregionTable(current, city);
+
+            // 7-Day Forecast
             renderDailyForecast(daily);
 
             lucide.createIcons();
         }
 
-        // Feature 2: Smart Weather Alert Banner + 4 Lifestyle Advice Cards
         function updateSmartAlertsAndAdvice(current, daily, city) {
             const banner = document.getElementById('smart-alert-banner');
             const iconBox = document.getElementById('alert-icon-box');
@@ -1085,49 +1420,47 @@
                     icon: 'shirt',
                     color: 'text-indigo-500 bg-indigo-500/10',
                     title: 'جلوبەرگ و پۆشاک',
-                    text: temp < 10 ? 'چاکەتی ئەستوور و جلی گەرم زۆر پێویستە، بەتایبەت بۆ شەوان.' : (temp < 22 ? 'جلی مامناوەند یان چاکەتێکی سووک گونجاوترین بژاردەیە.' : 'جلوبەرگی سووک و لۆکە و ڕەنگی کاڵ بپۆشە.')
+                    text: temp < 10 ? 'چاکەتی ئەستوور و جلی گەرم زۆر پێویستە، بەتایبەت بۆ شەوان و بەیانیان.' : (temp < 22 ? 'جلی مامناوەند یان چاکەتێکی سووک گونجاوترین بژاردەیە.' : 'جلوبەرگی سووک و لۆکە و ڕەنگی کاڵ بپۆشە.')
                 },
                 {
                     icon: 'car',
                     color: 'text-sky-500 bg-sky-500/10',
                     title: 'شۆفێری و ڕێگاوبان',
-                    text: (code >= 45 || precip > 50) ? 'شەقامەکان خلیسک یان تەماوین؛ بە هێواشی شۆفێری بکە و لایتەکان دابگیرسێنە.' : 'ئاستی بینین زۆر باشە و ڕێگاکان سەلامەتن بۆ گەشتی نێوان شارەکان.'
+                    text: (code >= 45 || precip > 50 || temp <= 0) ? 'شەقامەکان خلیسک یان تەماوین؛ بە هێواشی شۆفێری بکە و لایتەکان دابگیرسێنە.' : 'ئاستی بینین زۆر باشە و ڕێگاکان سەلامەتن بۆ گەشتی نێوان شارەکان.'
                 },
                 {
                     icon: 'tent',
                     color: 'text-emerald-500 bg-emerald-500/10',
                     title: 'گەشت و سەیران',
-                    text: (precip < 25 && temp >= 14 && temp <= 31 && wind < 28) ? 'کەشێکی نموونەییە بۆ سەیران و چوونە دەرەوە بۆ ناو سروشتی کوردستان!' : 'لەبەر باران یان سەرما/با، شوێنە داخراوەکان گونجاوترن بۆ کات بەسەربردن.'
+                    text: (precip < 25 && temp >= 14 && temp <= 31 && wind < 28) ? 'کەشێکی نموونەییە بۆ سەیران و چوونە دەرەوە بۆ ناو سروشتی کوردستان!' : 'لەبەر سەرما یان باران/با، شوێنە داخراوەکان گونجاوترن بۆ کات بەسەربردن.'
                 },
                 {
                     icon: 'sprout',
                     color: 'text-amber-500 bg-amber-500/10',
                     title: 'کشتوکاڵ و باخداری',
-                    text: precip > 40 ? 'بارانبارین زەوییە کشتوکاڵییەکان تێر ئاو دەکات؛ پێویست بە ئاودانی دەستکرد ناکات.' : 'ئاودانی بەیانیان زوو یان ئێواران باشترین کاتە بۆ پاراستنی شێی خاک.'
+                    text: precip > 40 ? 'بارانبارین زەوییە کشتوکاڵییەکان تێر ئاو دەکات؛ پێویست بە ئاودانی دەستکرد ناکات.' : (temp <= 1 ? 'ئەگەری سەرما و شەختە هەیە؛ نەمام و بەروبوومە هەستیارەکان بپارێزە.' : 'ئاودانی بەیانیان زوو یان ئێواران باشترین کاتە بۆ پاراستنی شێی خاک.')
                 }
             ];
 
             adviceGrid.innerHTML = advices.map(a => `
                 <div class="p-3.5 rounded-2xl bg-slate-100/75 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-start gap-3">
                     <div class="w-9 h-9 rounded-xl ${a.color} flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="${a.icon}" class="w-4 h-4"></i>
+                        <i data-lucide="${a.icon}" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-sm mb-0.5">${a.title}</h4>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${a.text}</p>
+                        <h4 class="text-sm font-bold mb-0.5">${a.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${a.text}</p>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Feature 4: Sun Path Arc, Moon Phase, AQI & UV
-        function updateSunArcAndAtmosphere(current, daily, city) {
+        function updateSunArcAndAtmosphere(current, daily) {
             const sunriseStr = daily.sunrise[0] ? daily.sunrise[0].split('T')[1] : '06:52';
             const sunsetStr = daily.sunset[0] ? daily.sunset[0].split('T')[1] : '16:58';
             document.getElementById('sunrise-time').textContent = sunriseStr;
             document.getElementById('sunset-time').textContent = sunsetStr;
 
-            // Calculate Sun Progress along Semi-Circle Arc
             const now = new Date();
             const [srH, srM] = sunriseStr.split(':').map(Number);
             const [ssH, ssM] = sunsetStr.split(':').map(Number);
@@ -1138,18 +1471,16 @@
             let progress = (nowMins - sunriseMins) / Math.max(1, sunsetMins - sunriseMins);
             progress = Math.max(0, Math.min(1, progress));
 
-            // Arc path length is ~267 (PI * 85)
             const totalLen = 267;
             const dashOffset = totalLen * (1 - progress);
             document.getElementById('sun-progress-arc').setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
 
-            // Sun Dot Coordinates: center (110, 95), radius 85, angle from PI (left/sunrise) to 0 (right/sunset)
             const angle = Math.PI * (1 - progress);
             const sunX = 110 + 85 * Math.cos(angle);
             const sunY = 95 - 85 * Math.sin(angle);
             document.getElementById('sun-dot-group').setAttribute('transform', `translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})`);
 
-            // Moon Phase Calculation
+            // Moon Phase
             const moonPhases = ['مانگی نوێ', 'هیلالی سەرەتا', 'چارەکی یەکەم', 'مانگی پڕبوو', 'مانگی چواردە', 'کەمبوونەوەی مانگ', 'چارەکی کۆتایی', 'هیلالی کۆتایی'];
             const lunarCycle = 29.53;
             const knownNewMoon = new Date('2026-01-18T00:00:00Z');
@@ -1159,21 +1490,30 @@
             document.getElementById('moon-phase-badge').textContent = phaseName;
             document.getElementById('moon-phase-text').textContent = phaseName;
 
-            // Simulated Realistic AQI based on wind speed & humidity
-            const aqi = Math.max(14, Math.min(145, Math.round(52 - current.wind_speed_10m * 1.1 + (current.relative_humidity_2m > 75 ? 12 : 0))));
+            // Live European AQI, PM2.5 & PM10
+            const liveAq = state.airQualityData?.current;
+            const aqi = (liveAq?.european_aqi !== undefined && liveAq?.european_aqi !== null)
+                ? Math.round(liveAq.european_aqi)
+                : Math.max(15, Math.min(110, Math.round(42 - current.wind_speed_10m * 1.1 + (current.relative_humidity_2m > 75 ? 10 : 0))));
+            const pm25 = (liveAq?.pm2_5 !== undefined && liveAq?.pm2_5 !== null) ? liveAq.pm2_5.toFixed(1) : (aqi * 0.42).toFixed(1);
+            const pm10 = (liveAq?.pm10 !== undefined && liveAq?.pm10 !== null) ? liveAq.pm10.toFixed(1) : (aqi * 0.78).toFixed(1);
+
             const aqiValEl = document.getElementById('aqi-value');
             const aqiBadgeEl = document.getElementById('aqi-status-badge');
             const aqiMarker = document.getElementById('aqi-marker');
 
             aqiValEl.textContent = aqi;
-            const markerPct = Math.min(92, Math.max(6, (aqi / 150) * 100));
+            document.getElementById('pm25-val').textContent = `${pm25} µg/m³`;
+            document.getElementById('pm10-val').textContent = `${pm10} µg/m³`;
+
+            const markerPct = Math.min(92, Math.max(6, (aqi / 120) * 100));
             aqiMarker.style.right = `${markerPct}%`;
 
-            if (aqi <= 50) {
+            if (aqi <= 40) {
                 aqiValEl.className = 'text-3xl font-extrabold text-emerald-500';
                 aqiBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold';
                 aqiBadgeEl.textContent = 'زۆر پاک و تەندروست';
-            } else if (aqi <= 100) {
+            } else if (aqi <= 80) {
                 aqiValEl.className = 'text-3xl font-extrabold text-amber-500';
                 aqiBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold';
                 aqiBadgeEl.textContent = 'مامناوەند';
@@ -1182,14 +1522,8 @@
                 aqiBadgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold';
                 aqiBadgeEl.textContent = 'کەمێک پیس';
             }
-
-            // UV Index
-            const uv = daily.uv_index_max ? Math.round(daily.uv_index_max[0]) : 3;
-            const uvLabel = uv <= 2 ? 'نزم' : (uv <= 5 ? 'مامناوەند' : (uv <= 7 ? 'بەرز' : 'زۆر بەرز'));
-            document.getElementById('uv-index-val').textContent = `${uv} (${uvLabel})`;
         }
 
-        // Feature 6: Interactive Temperature & Rain Spline Chart + Hourly Cards
         function renderHourlyForecastAndChart(hourly) {
             const container = document.getElementById('hourly-container');
             container.innerHTML = '';
@@ -1239,7 +1573,6 @@
                 container.appendChild(item);
             }
 
-            // Render SVG Spline Chart (12 data points across 24 hours for clean readability)
             drawHourlySplineSVG(sliceTemps, slicePrecips, sliceLabels);
         }
 
@@ -1247,7 +1580,7 @@
             const svg = document.getElementById('hourly-chart-svg');
             if (!svg || temps.length < 2) return;
 
-            const sampleStep = 2; // Every 2 hours (12 points)
+            const sampleStep = 2;
             const ptsTemp = [];
             const ptsPrecip = [];
             const ptsLabel = [];
@@ -1270,13 +1603,11 @@
             const rangeT = Math.max(1, maxT - minT);
 
             const coords = ptsTemp.map((t, idx) => {
-                // RTL right-to-left progression
                 const x = W - padX - (idx / (ptsTemp.length - 1)) * (W - padX * 2);
                 const y = padTop + chartH - ((t - minT) / rangeT) * chartH;
                 return { x, y, t, p: ptsPrecip[idx], label: ptsLabel[idx] };
             });
 
-            // Smooth cubic bezier spline path
             let pathD = `M ${coords[0].x} ${coords[0].y}`;
             for (let i = 0; i < coords.length - 1; i++) {
                 const p0 = coords[i];
@@ -1287,12 +1618,12 @@
 
             const areaD = `${pathD} L ${coords[coords.length - 1].x} ${H - padBottom} L ${coords[0].x} ${H - padBottom} Z`;
 
-            let barsSVG = coords.map(c => {
+            const barsSVG = coords.map(c => {
                 const barH = (c.p / 100) * (chartH * 0.65);
                 return `<rect x="${c.x - 5}" y="${H - padBottom - barH}" width="10" height="${barH}" rx="3" fill="#38bdf8" fill-opacity="0.28"/>`;
             }).join('');
 
-            let dotsAndTextSVG = coords.map((c, idx) => `
+            const dotsAndTextSVG = coords.map((c, idx) => `
                 <circle cx="${c.x}" cy="${c.y}" r="${idx === 0 ? 4.5 : 3}" fill="#F59E0B" stroke="#FFF" stroke-width="1.5"/>
                 <text x="${c.x}" y="${c.y - 8}" text-anchor="middle" fill="currentColor" font-size="10" font-weight="bold">${formatTemp(c.t)}</text>
                 <text x="${c.x}" y="${H - 5}" text-anchor="middle" fill="#94a3b8" font-size="9">${c.label}</text>
@@ -1311,6 +1642,91 @@
                 <path d="${pathD}" fill="none" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round"/>
                 ${dotsAndTextSVG}
             `;
+        }
+
+        // ==========================================
+        // 5B. LOCAL SUB-REGION & ELEVATION TABLE
+        // ==========================================
+        function renderSubregionTable(current, city) {
+            const tbody = document.getElementById('subregion-table-body');
+            if (!tbody) return;
+
+            document.getElementById('subregion-active-city').textContent = getCityDisplayName(city);
+
+            const isPishdarBitwenGroup = ['qaladiza', 'ranya', 'sulaymaniyah', 'halabja', 'soran'].includes(city.id);
+            let places = [];
+
+            if (isPishdarBitwenGroup) {
+                places = pishdarBitwenSubregions.map(p => ({
+                    name: getCityDisplayName(p),
+                    elev: p.elev,
+                    temp: current.temperature_2m - ((p.elev - city.elev) * 0.0065),
+                    code: (current.temperature_2m - ((p.elev - city.elev) * 0.0065)) <= 0 ? 71 : current.weather_code,
+                    isDay: current.is_day,
+                    isCurrent: p.id === 'qaladiza_center' && city.id === 'qaladiza'
+                }));
+            } else {
+                const nearbyCities = kurdistanCities
+                    .filter(c => c.id !== city.id)
+                    .map(c => ({
+                        ...c,
+                        dist: Math.hypot(c.lat - city.lat, c.lon - city.lon)
+                    }))
+                    .sort((a, b) => a.dist - b.dist)
+                    .slice(0, 5);
+
+                places = [
+                    {
+                        name: getCityDisplayName(city),
+                        elev: city.elev,
+                        temp: current.temperature_2m,
+                        code: current.weather_code,
+                        isDay: current.is_day,
+                        isCurrent: true
+                    },
+                    ...nearbyCities.map(nc => {
+                        const cached = state.cityCache[nc.id];
+                        const estimatedTemp = cached ? cached.temp : (current.temperature_2m - ((nc.elev - city.elev) * 0.0065));
+                        return {
+                            id: nc.id,
+                            name: getCityDisplayName(nc),
+                            elev: nc.elev,
+                            temp: estimatedTemp,
+                            code: cached ? cached.code : current.weather_code,
+                            isDay: cached ? cached.isDay : current.is_day,
+                            isCurrent: false
+                        };
+                    })
+                ];
+            }
+
+            tbody.innerHTML = places.map(p => {
+                const diffElev = p.elev - city.elev;
+                const diffSign = diffElev > 0 ? '+' : '';
+                const info = getWeatherInfo(p.code, p.isDay);
+                const mUnit = state.lang === 'en' ? 'm' : 'م';
+                return `
+                    <tr class="${p.isCurrent ? 'bg-emerald-500/10 font-bold' : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/50'} transition">
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full ${p.isCurrent ? 'bg-emerald-500' : 'bg-sky-400'}"></span>
+                                <span>${p.name}</span>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 dark:text-slate-300">${p.elev} ${mUnit}</td>
+                        <td class="py-2.5 px-3 text-xs font-semibold ${diffElev > 0 ? 'text-cyan-600 dark:text-cyan-400' : (diffElev < 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400')}">
+                            ${diffElev === 0 ? '0 ' + mUnit : `${diffSign}${diffElev} ${mUnit}`}
+                        </td>
+                        <td class="py-2.5 px-3 text-xs">
+                            <span class="inline-flex items-center gap-1">
+                                <i data-lucide="${info.smallIcon}" class="w-4 h-4 ${info.color}"></i>
+                                <span>${info.label}</span>
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 text-end font-extrabold">${formatTemp(p.temp)}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function renderDailyForecast(daily) {
@@ -1365,7 +1781,7 @@
         }
 
         // ==========================================
-        // 6. FEATURE 1: INTERACTIVE RADAR MAP & CANVAS ANIMATION
+        // 6. INTERACTIVE RADAR & PARTICLE CANVAS
         // ==========================================
         function setRadarLayer(layer) {
             state.radarLayer = layer;
@@ -1381,7 +1797,7 @@
             const legendMap = {
                 temp: 'نیشاندانی پلەی گەرمی زیندووی شارەکان',
                 wind: 'ئاراستە و خێرایی جووڵەی با لە ناوچەکەدا',
-                rain: 'هەور و ئەگەری بارانبارین لە شارەکان'
+                rain: 'هەور و ئەگەری باران و بەفربارین لە شارەکان'
             };
             document.getElementById('radar-legend-text').textContent = legendMap[layer];
             renderRadarPins();
@@ -1392,15 +1808,13 @@
             if (!container) return;
             container.innerHTML = '';
 
-            // Geographic bounds of Greater Kurdistan for projection onto the radar box
             const minLat = 34.0, maxLat = 38.9;
             const minLon = 36.3, maxLon = 47.6;
 
-            // Show key representative cities on map (or all if selected) so labels don't overlap excessively
             const radarCityIds = [
-                'qaladiza', 'erbil', 'sulaymaniyah', 'duhok', 'kirkuk', 'halabja', 'zakho',
-                'amed', 'wan', 'mardin', 'riha',
-                'mahabad', 'sna', 'kermanshah',
+                'qaladiza', 'erbil', 'sulaymaniyah', 'duhok', 'kirkuk', 'halabja', 'zakho', 'kalar', 'shingal',
+                'amed', 'wan', 'mardin', 'urfa',
+                'mahabad', 'sna', 'kermanshah', 'urmia', 'saqqez',
                 'qamishlo', 'kobani', 'afrin'
             ];
 
@@ -1418,7 +1832,7 @@
                 if (cached) {
                     if (state.radarLayer === 'temp') {
                         badgeValue = formatTemp(cached.temp);
-                        badgeColor = cached.temp >= 25 ? 'bg-amber-600/90 border-amber-300 text-white' : (cached.temp <= 5 ? 'bg-cyan-700/90 border-cyan-300 text-white' : 'bg-slate-800/90 border-sky-400/60 text-white');
+                        badgeColor = cached.temp >= 25 ? 'bg-amber-600/90 border-amber-300 text-white' : (cached.temp <= 4 ? 'bg-cyan-700/90 border-cyan-300 text-white' : 'bg-slate-800/90 border-sky-400/60 text-white');
                     } else if (state.radarLayer === 'wind') {
                         badgeValue = `${Math.round(cached.wind)} کم/ک`;
                         badgeColor = 'bg-teal-800/90 border-teal-400/60 text-teal-100';
@@ -1438,7 +1852,7 @@
                     <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold border shadow-md whitespace-nowrap ${
                         isSelected ? 'bg-sky-500 border-white text-white ring-2 ring-sky-400/50' : badgeColor
                     }">
-                        ${city.name} ${badgeValue}
+                        ${getCityDisplayName(city)} ${badgeValue}
                     </span>
                     <span class="w-2 h-2 rounded-full mt-0.5 ${isSelected ? 'bg-amber-400 ring-2 ring-white' : 'bg-sky-400'}"></span>
                 `;
@@ -1446,20 +1860,18 @@
             });
         }
 
-        // Animated Radar Sweep, Wind Flow Streaks & Rain Clouds on Canvas
         function startRadarCanvasAnimation() {
             const canvas = document.getElementById('radar-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
             let angle = 0;
-            const particles = Array.from({ length: 38 }, () => ({
+            const particles = Array.from({ length: 42 }, () => ({
                 x: Math.random() * 400,
                 y: Math.random() * 320,
                 vx: 0.7 + Math.random() * 1.1,
                 vy: -0.3 + Math.random() * 0.6,
-                len: 10 + Math.random() * 16,
-                alpha: 0.2 + Math.random() * 0.45
+                len: 10 + Math.random() * 16
             }));
 
             function resizeCanvas() {
@@ -1487,7 +1899,7 @@
                 ctx.translate(cx, cy);
                 ctx.rotate(angle);
                 const sweepGrad = ctx.createLinearGradient(0, 0, radius, 0);
-                sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+                sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
                 sweepGrad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
@@ -1497,41 +1909,75 @@
                 ctx.fill();
                 ctx.restore();
 
-                // Layer-specific particles
-                if (state.radarLayer === 'wind' || state.radarLayer === 'temp') {
-                    ctx.strokeStyle = state.radarLayer === 'wind' ? 'rgba(45, 212, 191, 0.45)' : 'rgba(148, 163, 184, 0.22)';
-                    ctx.lineWidth = state.radarLayer === 'wind' ? 1.6 : 1;
+                if (state.radarLayer === 'temp') {
+                    // Subtle warm/cool atmospheric glow + wind drift
+                    const sunGlow = ctx.createRadialGradient(w * 0.45, h * 0.55, 10, w * 0.45, h * 0.55, 95);
+                    sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.14)');
+                    sunGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = sunGlow;
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                    ctx.lineWidth = 1;
                     particles.forEach(p => {
-                        p.x += p.vx * (state.radarLayer === 'wind' ? 1.8 : 0.8);
+                        p.x += p.vx * 0.8;
                         p.y += p.vy;
                         if (p.x > w) p.x = 0;
                         if (p.y < 0) p.y = h;
                         if (p.y > h) p.y = 0;
-
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p.x - p.len, p.y - p.vy * 8);
+                        ctx.stroke();
+                    });
+                } else if (state.radarLayer === 'wind') {
+                    ctx.strokeStyle = 'rgba(45, 212, 191, 0.48)';
+                    ctx.lineWidth = 1.6;
+                    particles.forEach(p => {
+                        p.x += p.vx * 1.9;
+                        p.y += p.vy;
+                        if (p.x > w) p.x = 0;
+                        if (p.y < 0) p.y = h;
+                        if (p.y > h) p.y = 0;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p.x - p.len, p.y - p.vy * 8);
                         ctx.stroke();
                     });
                 } else if (state.radarLayer === 'rain') {
-                    // Rain cloud patches & falling droplets
-                    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+                    const currentCode = state.weatherData?.current?.weather_code ?? 0;
+                    const currentTemp = state.weatherData?.current?.temperature_2m ?? 10;
+                    const isSnowy = (currentCode >= 71 && currentCode <= 86) || currentTemp <= 0;
+
+                    ctx.fillStyle = isSnowy ? 'rgba(224, 242, 254, 0.16)' : 'rgba(56, 189, 248, 0.14)';
                     ctx.beginPath();
                     ctx.arc(w * 0.55, h * 0.42, 55, 0, Math.PI * 2);
                     ctx.arc(w * 0.68, h * 0.55, 45, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
-                    ctx.lineWidth = 1.4;
-                    particles.forEach(p => {
-                        p.y += 2.2;
-                        p.x -= 0.5;
-                        if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p.x - 2, p.y + 7);
-                        ctx.stroke();
-                    });
+                    if (isSnowy) {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                        particles.forEach(p => {
+                            p.y += 1.1;
+                            p.x += Math.sin(p.y * 0.05) * 0.5;
+                            if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    } else {
+                        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+                        ctx.lineWidth = 1.4;
+                        particles.forEach(p => {
+                            p.y += 2.2;
+                            p.x -= 0.5;
+                            if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p.x - 2, p.y + 7);
+                            ctx.stroke();
+                        });
+                    }
                 }
 
                 requestAnimationFrame(animate);
@@ -1540,14 +1986,13 @@
         }
 
         // ==========================================
-        // 7. FEATURE 3: CITY COMPARISON MODAL
+        // 7. COMPARE CITIES MODAL
         // ==========================================
         function openCompareModal() {
             const modal = document.getElementById('compare-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
-            // Populate select options
             const defaults = ['qaladiza', 'erbil', 'amed'];
             [0, 1, 2].forEach(idx => {
                 const sel = document.getElementById(`compare-select-${idx}`);
@@ -1571,15 +2016,15 @@
 
             container.innerHTML = selectedIds.map(id => {
                 const city = kurdistanCities.find(c => c.id === id) || kurdistanCities[0];
-                const d = state.cityCache[city.id] || { temp: 14, max: 18, min: 9, humidity: 50, wind: 12, precip: 10, uv: 3, code: 0, isDay: 1 };
+                const d = state.cityCache[city.id] || { temp: 12, max: 16, min: 7, humidity: 55, wind: 12, precip: 15, uv: 3, code: 0, isDay: 1 };
                 const info = getWeatherInfo(d.code, d.isDay);
 
                 return `
                     <div class="rounded-2xl p-4 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-4">
                         <div class="flex items-start justify-between">
                             <div>
-                                <span class="text-[11px] font-bold text-sky-500">${city.regionName}</span>
-                                <h4 class="text-xl font-extrabold">${city.name}</h4>
+                                <span class="text-[11px] font-bold text-sky-500">${getCityRegionLabel(city)}</span>
+                                <h4 class="text-xl font-extrabold">${getCityDisplayName(city)}</h4>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${info.label}</p>
                             </div>
                             <i data-lucide="${info.smallIcon}" class="w-8 h-8 ${info.color}"></i>
@@ -1594,6 +2039,10 @@
 
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between">
+                                <span class="text-slate-500">بەرزی لە ئاستی دەریا:</span>
+                                <span class="font-bold">${city.elev} م</span>
+                            </div>
+                            <div class="flex justify-between">
                                 <span class="text-slate-500">شێ:</span>
                                 <span class="font-bold">${Math.round(d.humidity)}%</span>
                             </div>
@@ -1604,10 +2053,6 @@
                             <div class="flex justify-between">
                                 <span class="text-slate-500">ئەگەری باران:</span>
                                 <span class="font-bold text-sky-500">${d.precip}%</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500">تیشکی UV:</span>
-                                <span class="font-bold text-amber-500">${Math.round(d.uv)}</span>
                             </div>
                         </div>
 
@@ -1622,7 +2067,7 @@
         }
 
         // ==========================================
-        // 8. FEATURE 5: FAVORITE CITIES & CITY PILLS
+        // 8. FAVORITES, REGION TABS, SEARCH & CITY PILLS
         // ==========================================
         function renderFavoritesBar() {
             const bar = document.getElementById('favorites-bar');
@@ -1643,7 +2088,7 @@
                         ? 'bg-amber-500 text-white shadow-sm' 
                         : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-800 hover:border-amber-400'
                     }">
-                        <span>${city.name}</span>
+                        <span>${getCityDisplayName(city)}</span>
                     </button>
                 `;
             }).join('');
@@ -1675,14 +2120,25 @@
             }
         }
 
+        function setRegionFilter(region) {
+            state.regionFilter = region;
+            document.querySelectorAll('.region-tab').forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = 'region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition cursor-pointer';
+                } else {
+                    btn.className = 'region-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 transition cursor-pointer';
+                }
+            });
+            renderCityPills();
+        }
+
         function renderCityPills() {
-            const region = document.getElementById('region-filter').value;
             const container = document.getElementById('city-pills');
             container.innerHTML = '';
 
-            const filtered = region === 'all' 
+            const filtered = state.regionFilter === 'all' 
                 ? kurdistanCities 
-                : kurdistanCities.filter(c => c.region === region);
+                : kurdistanCities.filter(c => c.region === state.regionFilter);
 
             filtered.forEach(city => {
                 const isSelected = city.id === state.selectedCity.id;
@@ -1691,15 +2147,15 @@
                 btn.className = `shrink-0 px-4 py-2 rounded-2xl text-sm font-bold transition-all cursor-pointer ${
                     isSelected 
                     ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25 scale-105' 
-                    : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/15 border border-white/50 dark:border-slate-800'
+                    : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/15 border border-white/60 dark:border-slate-800'
                 }`;
-                btn.textContent = city.name;
+                btn.textContent = getCityDisplayName(city);
                 container.appendChild(btn);
             });
         }
 
         function filterCities() {
-            const query = document.getElementById('city-search').value.trim();
+            const query = document.getElementById('city-search').value.trim().toLowerCase();
             const resultsBox = document.getElementById('search-results');
 
             if (!query) {
@@ -1708,7 +2164,9 @@
             }
 
             const matches = kurdistanCities.filter(c => 
-                c.name.includes(query) || c.regionName.includes(query)
+                c.name.includes(query) || 
+                c.regionName.includes(query) || 
+                (c.latin && c.latin.toLowerCase().includes(query))
             );
 
             resultsBox.innerHTML = '';
@@ -1724,8 +2182,8 @@
                         resultsBox.classList.add('hidden');
                     };
                     item.innerHTML = `
-                        <span class="font-bold text-sm">${city.name}</span>
-                        <span class="text-xs text-slate-400">${city.regionName}</span>
+                        <span class="font-bold text-sm">${getCityDisplayName(city)}</span>
+                        <span class="text-xs text-slate-400">${getCityRegionLabel(city)}</span>
                     `;
                     resultsBox.appendChild(item);
                 });
@@ -1754,8 +2212,170 @@
         }
 
         // ==========================================
-        // 9. THEME, UNITS & INITIALIZATION
+        // 9. LANGUAGE SWITCHER, PWA, THEME, UNITS & WINDOW ONLOAD
         // ==========================================
+        function setLanguage(lang) {
+            if (!i18n[lang]) return;
+            state.lang = lang;
+            localStorage.setItem('kurd_weather_lang', lang);
+
+            const t = i18n[lang];
+            document.documentElement.lang = lang === 'ckb' ? 'ckb' : (lang === 'kmr' ? 'kmr' : 'en');
+            document.documentElement.dir = t.dir;
+            document.getElementById('page-title').textContent = t.title;
+
+            // Update active state on desktop & mobile language buttons
+            ['ckb', 'kmr', 'en'].forEach(code => {
+                const dBtn = document.getElementById(`lang-${code}`);
+                const mBtn = document.getElementById(`lang-mobile-${code}`);
+                const activeCls = 'px-2.5 py-1 rounded-lg bg-sky-500 text-white transition cursor-pointer';
+                const inactiveCls = 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-300/60 dark:hover:bg-slate-700 transition cursor-pointer';
+                if (dBtn) dBtn.className = code === lang ? activeCls : inactiveCls;
+                if (mBtn) mBtn.className = code === lang ? 'px-2.5 py-1 rounded-lg bg-sky-500 text-white transition' : 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition';
+            });
+
+            // Translate UI labels
+            document.querySelector('header h1').textContent = t.brand;
+            document.querySelector('header p').textContent = t.subtitle;
+            document.getElementById('city-search').placeholder = t.searchPlaceholder;
+            document.getElementById('compare-label-desktop').textContent = t.compareBtn;
+            document.getElementById('pwa-label-desktop').textContent = t.pwaBtn;
+            document.getElementById('pwa-label-mobile').textContent = t.pwaMobile;
+            document.querySelector('#favorites-bar').previousElementSibling.querySelector('span').textContent = t.favLabel;
+
+            const regionMap = {
+                all: t.regionAll,
+                bashur: t.regionBashur,
+                bakur: t.regionBakur,
+                rojhelat: t.regionRojhelat,
+                rojava: t.regionRojava
+            };
+            document.querySelectorAll('.region-tab').forEach(btn => {
+                if (regionMap[btn.dataset.region]) btn.textContent = regionMap[btn.dataset.region];
+            });
+
+            document.getElementById('hourly-chart-svg').parentElement.previousElementSibling.querySelector('h3 span').textContent = t.hourlyTitle;
+            document.getElementById('smart-advice-grid').previousElementSibling.querySelector('h3 span').textContent = t.adviceTitle;
+            document.getElementById('smart-advice-grid').previousElementSibling.querySelector('span.text-xs').textContent = t.adviceSub;
+
+            document.getElementById('subregion-heading').querySelector('span').textContent = t.subregionTitle;
+            document.getElementById('subregion-subtitle').textContent = t.subregionSub;
+            document.getElementById('th-place').textContent = t.thPlace;
+            document.getElementById('th-elev').textContent = t.thElev;
+            document.getElementById('th-diff').textContent = t.thDiff;
+            document.getElementById('th-cond').textContent = t.thCond;
+            document.getElementById('th-temp').textContent = t.thTemp;
+
+            document.getElementById('sun-arc-svg').parentElement.previousElementSibling.querySelector('span').textContent = t.sunMoonTitle;
+            document.getElementById('sunrise-time').previousElementSibling.textContent = t.sunrise;
+            document.getElementById('sunset-time').previousElementSibling.textContent = t.sunset;
+            document.getElementById('aqi-marker').parentElement.previousElementSibling.querySelector('span.text-xs').textContent = t.aqiScale;
+            document.getElementById('pm25-val').previousElementSibling.textContent = t.pm25;
+            document.getElementById('pm10-val').previousElementSibling.textContent = t.pm10;
+            document.getElementById('layer-temp').textContent = t.layerTemp;
+            document.getElementById('layer-wind').textContent = t.layerWind;
+            document.getElementById('layer-rain').textContent = t.layerRain;
+
+            document.getElementById('pwa-modal-title').textContent = t.pwaModalTitle;
+            document.getElementById('pwa-modal-sub').textContent = t.pwaModalSub;
+            document.getElementById('pwa-guide-android').textContent = t.pwaAndroid;
+            document.getElementById('pwa-guide-ios').textContent = t.pwaIos;
+            document.getElementById('pwa-guide-desktop').textContent = t.pwaDesktop;
+            document.getElementById('pwa-close-btn').textContent = t.pwaClose;
+            document.getElementById('pwa-install-trigger').textContent = t.pwaInstallNow;
+
+            renderFavoritesBar();
+            renderCityPills();
+            renderRadarPins();
+            renderWeatherUI();
+            lucide.createIcons();
+        }
+
+        function initPwaSupport() {
+            // 1. Dynamic Web App Manifest via Blob URL
+            try {
+                const manifestObj = {
+                    name: 'کەش و هەوای کوردستان - Kurdistan Weather',
+                    short_name: 'کەشی کوردستان',
+                    description: 'Live weather forecast, interactive radar, and air quality for 24 cities of Kurdistan by Hama Dev.',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#0284c7',
+                    orientation: 'portrait-primary',
+                    icons: [
+                        {
+                            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230284c7'/%3E%3Ccircle cx='96' cy='96' r='44' fill='%23fbbf24'/%3E%3C/svg%3E",
+                            sizes: '192x192',
+                            type: 'image/svg+xml'
+                        }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById('dynamic-manifest-link');
+                if (linkEl) linkEl.href = manifestUrl;
+            } catch (err) {
+                console.warn('Manifest generation skipped:', err);
+            }
+
+            // 2. Safe Service Worker registration when running on http/https
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'kurd-weather-v1';
+                    self.addEventListener('install', (e) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (e) => {
+                        e.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(
+                            fetch(event.request).catch(() => caches.match(event.request))
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (err) {
+                    console.warn('Service Worker skipped:', err);
+                }
+            }
+
+            // 3. Capture beforeinstallprompt for native install button
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                state.deferredInstallPrompt = e;
+                const installBtn = document.getElementById('pwa-install-trigger');
+                if (installBtn) installBtn.classList.remove('hidden');
+            });
+        }
+
+        function openPwaModal() {
+            const modal = document.getElementById('pwa-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePwaModal() {
+            const modal = document.getElementById('pwa-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function triggerNativeInstall() {
+            if (!state.deferredInstallPrompt) return;
+            state.deferredInstallPrompt.prompt();
+            await state.deferredInstallPrompt.userChoice;
+            state.deferredInstallPrompt = null;
+            document.getElementById('pwa-install-trigger').classList.add('hidden');
+            closePwaModal();
+        }
+
         function toggleTheme() {
             const html = document.documentElement;
             html.classList.toggle('dark');
@@ -1800,10 +2420,9 @@
                 document.documentElement.classList.add('dark');
             }
 
+            initPwaSupport();
             lucide.createIcons();
-            renderFavoritesBar();
-            renderCityPills();
-            renderRadarPins();
+            setLanguage(state.lang);
             startRadarCanvasAnimation();
             fetchWeatherForCity(state.selectedCity);
             fetchAllCitiesSnapshot();
